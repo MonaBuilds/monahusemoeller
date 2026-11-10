@@ -45,7 +45,7 @@ function Card({ b, featured }: { b: Build; featured?: boolean }) {
         </div>
         <p className="text-muted-foreground">{b.blurb}{b.note && <span className="block text-xs italic">{b.note}</span>}</p>
         <dl className="space-y-3 text-sm">
-          {[["Problem", b.problem], ["What I built", b.built], ["What I learned", b.learned]].map(([k, v]) => (
+          {([["Problem", b.problem], ["What I built", b.built], ["What I learned", b.learned]] as const).map(([k, v]) => (
             <div key={k}><dt className="font-medium text-primary">{k}</dt><dd className={v.startsWith("Sample") ? "italic text-muted-foreground" : ""}>{v}</dd></div>
           ))}
         </dl>
