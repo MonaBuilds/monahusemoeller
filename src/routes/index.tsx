@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { DaymarkProject } from "@/components/daymark-project";
 
 const LINKEDIN = "#"; // Sample: replace with LinkedIn URL
 const CV = "#"; // Sample: replace with CV PDF
@@ -20,7 +21,6 @@ export const Route = createFileRoute("/")({
 type Build = { title: string; status: "Live" | "In progress"; blurb: string; problem: string; built: string; learned: string; tags: string[]; link?: string; note?: string };
 const S = (t: string) => `Sample: ${t}`;
 const builds: Build[] = [
-  { title: "Daymark", status: "Live", blurb: "A personal operating system for daily planning and goals.", problem: S("one sentence on the problem Daymark solves."), built: S("one sentence on what you built."), learned: S("one sentence on what you learned."), tags: ["Product spec", "AI-assisted build", "Habit design"], link: "#" },
   { title: "AI CFO", status: "In progress", blurb: "A personal finance dashboard built with Claude Code.", note: "All data shown is dummy data.", problem: S("one sentence on the problem."), built: "A personal finance dashboard built with Claude Code.", learned: S("one sentence on what you learned."), tags: ["Personal finance", "Data visualisation", "Claude Code"] },
   { title: "MoveMe", status: "In progress", blurb: "A planner that turns the admin of moving abroad into a timed checklist.", problem: "Relocating means a long, ordered list of tasks scattered across spreadsheets, notes and forums.", built: "A planner that turns moving-abroad admin into a timed checklist.", learned: S("one sentence on what you learned."), tags: ["Journey mapping", "Planning tools", "AI-assisted build"] },
 ];
@@ -92,7 +92,8 @@ function Index() {
 
         <Section id="builds" title="Builds">
           <div className="grid gap-6 md:grid-cols-2">
-            {builds.map((b, i) => <Card key={b.title} b={b} featured={i === 0} />)}
+            <DaymarkProject />
+            {builds.map((b) => <Card key={b.title} b={b} />)}
           </div>
         </Section>
 
