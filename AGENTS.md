@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the Daymark overview and its accessible demo dialog in a dedicated project component so media and detail interactions stay independent of the portfolio page.
