@@ -25,6 +25,16 @@ const builds: Build[] = [
   { title: "MoveMe", status: "In progress", blurb: "A planner that turns the admin of moving abroad into a timed checklist.", problem: "Relocating means a long, ordered list of tasks scattered across spreadsheets, notes and forums.", built: "A planner that turns moving-abroad admin into a timed checklist.", learned: S("one sentence on what you learned."), tags: ["Journey mapping", "Planning tools", "AI-assisted build"] },
 ];
 
+type Item = [string, string?];
+const sharp: [string, Item[]][] = [
+  ["Courses & learning", [["Oxford Artificial Intelligence Programme", "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme"], ["Lovable SheBuilds (current)"]]],
+  ["Hackathons & events", [["Sample: hackathon or talk name and year"]]],
+  ["Books", [["Empire of AI"], ["The Coming Wave"], ["The Singularity Is Nearer"], ["Homo Deus"], ["21 Lessons for the 21st Century"]]],
+  ["Podcasts", [["Lenny's Podcast", "https://www.lennyspodcast.com"], ["Hard Fork", "https://www.nytimes.com/column/hard-fork"], ["Big Technology Podcast", "https://www.bigtechnology.com"], ["How I AI", "https://www.youtube.com/@howiaipodcast"]]],
+  ["Newsletters & blogs", [["Lenny's Newsletter", "https://www.lennysnewsletter.com"], ["Linas's Newsletter", "https://linas.substack.com"], ["The Rundown AI & Tech", "https://www.therundown.ai"], ["TLDR & TLDR AI", "https://tldr.tech"]]],
+  ["YouTube", [["Tina Huang", "https://www.youtube.com/@TinaHuang1"], ["Jeff Su", "https://www.youtube.com/@JeffSu"], ["Silicon Valley Girl", "https://www.youtube.com/@SiliconValleyGirl"], ["The Tiger Sisters"]]],
+];
+
 const btn = "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const primary = `${btn} bg-primary text-primary-foreground hover:shadow-soft`;
 const secondary = `${btn} border border-primary/40 text-primary hover:bg-secondary`;
@@ -116,16 +126,14 @@ function Index() {
 
         <Section id="sharp" title="Staying sharp" className="pt-0 md:pt-0">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ["Course", ["Oxford AI programme"]],
-              ["Hackathons", ["Sample: hackathon name and year"]],
-              ["Podcasts", ["Sample: podcast you listen to"]],
-              ["Books", ["Sample: book you're reading"]],
-              ["Blogs & newsletters", ["Sample: blog or newsletter you follow"]],
-            ].map(([h, items]) => (
-              <div key={h as string} className="rounded-2xl border bg-card p-6">
-                <h3 className="mb-3 text-lg text-primary">{h as string}</h3>
-                <ul className="space-y-2 text-sm">{(items as string[]).map((x) => <li key={x} className={x.startsWith("Sample") ? "italic text-muted-foreground" : ""}>{x}</li>)}</ul>
+            {sharp.map(([h, items]) => (
+              <div key={h} className="rounded-2xl border bg-card p-6">
+                <h3 className="mb-3 text-lg text-primary">{h}</h3>
+                <ul className="space-y-2 text-sm">{items.map(([x, url]) => (
+                  <li key={x} className={x.startsWith("Sample") ? "italic text-muted-foreground" : ""}>
+                    {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-primary hover:underline">{x} ↗</a> : x}
+                  </li>
+                ))}</ul>
               </div>
             ))}
           </div>
