@@ -74,7 +74,7 @@ function Index() {
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 text-sm">
           <a href="#top" className="font-serif text-lg">Mona Husemöller</a>
           <div className="hidden gap-6 text-muted-foreground sm:flex">
-            {["builds", "about", "credentials", "contact"].map((s) => <a key={s} href={`#${s}`} className="capitalize hover:text-primary">{s}</a>)}
+            {["builds", "about", "sharp", "credentials", "contact"].map((s) => <a key={s} href={`#${s}`} className="capitalize hover:text-primary">{s === "sharp" ? "Staying sharp" : s}</a>)}
           </div>
         </nav>
       </header>
@@ -114,10 +114,27 @@ function Index() {
           </div>
         </Section>
 
+        <Section id="sharp" title="Staying sharp" className="pt-0 md:pt-0">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Course", ["Oxford AI programme"]],
+              ["Hackathons", ["Sample: hackathon name and year"]],
+              ["Podcasts", ["Sample: podcast you listen to"]],
+              ["Books", ["Sample: book you're reading"]],
+              ["Blogs & newsletters", ["Sample: blog or newsletter you follow"]],
+            ].map(([h, items]) => (
+              <div key={h as string} className="rounded-2xl border bg-card p-6">
+                <h3 className="mb-3 text-lg text-primary">{h as string}</h3>
+                <ul className="space-y-2 text-sm">{(items as string[]).map((x) => <li key={x} className={x.startsWith("Sample") ? "italic text-muted-foreground" : ""}>{x}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+
         <Section id="credentials" title="Credentials & community" className="pt-0 md:pt-0">
           <div className="grid gap-8 text-sm sm:grid-cols-3">
             {[
-              ["Learning", ["Oxford AI programme", "University of Edinburgh executive programme, climate change transformation", "LUMA certificate, human-centred design", "Studied in London, Berlin, Paris and Helsinki"]],
+              ["Learning", ["University of Edinburgh executive programme, climate change transformation", "LUMA certificate, human-centred design", "Studied at LSE, Freie Universität Berlin, HEC Paris and the University of Helsinki"]],
               ["Languages", ["German (native)", "English", "French", "Working Italian and Spanish"]],
               ["Community", ["Co-chair, social mobility committee", "Leadership team, gender network", "Co-host, financial education dinners for women"]],
             ].map(([h, items]) => (
