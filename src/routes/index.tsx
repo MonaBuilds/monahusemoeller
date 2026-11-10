@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 type Build = { title: string; status: "Live" | "In progress"; blurb: string; problem: string; built: string; learned: string; tags: string[]; link?: string; note?: string };
 const S = (t: string) => `Sample: ${t}`;
 const builds: Build[] = [
-  { title: "AI CFO", status: "In progress", blurb: "A personal finance dashboard built with Claude Code.", note: "All data shown is dummy data.", problem: S("one sentence on the problem."), built: "A personal finance dashboard built with Claude Code.", learned: S("one sentence on what you learned."), tags: ["Personal finance", "Data visualisation", "Claude Code"] },
+  { title: "AI CFO", status: "In progress", blurb: "A personal finance dashboard built with Claude Code.", note: "All data shown is dummy data.", problem: S("one sentence on the problem."), built: "A personal finance dashboard built with Claude Code.", learned: S("one sentence on what you learned."), tags: ["Personal finance", "Data visualisation", "Claude Code"], link: "https://claude.ai/artifact/VZ5LLxm6A5xPwVEewaVoaL" },
   { title: "MoveMe", status: "In progress", blurb: "A planner that turns the admin of moving abroad into a timed checklist.", problem: "Relocating means a long, ordered list of tasks scattered across spreadsheets, notes and forums.", built: "A planner that turns moving-abroad admin into a timed checklist.", learned: S("one sentence on what you learned."), tags: ["Journey mapping", "Planning tools", "AI-assisted build"] },
 ];
 
@@ -62,7 +62,7 @@ function Card({ b, featured }: { b: Build; featured?: boolean }) {
         <div className="mt-auto flex flex-wrap gap-2 pt-2">
           {b.tags.map((t) => <span key={t} className="rounded-full border px-3 py-1 text-xs text-muted-foreground">{t}</span>)}
         </div>
-        {b.link && <a href={b.link} className="text-sm font-medium text-primary underline-offset-4 hover:underline">Visit {b.title} → <span className="text-xs italic text-muted-foreground">(sample link)</span></a>}
+        {b.link && <a href={b.link} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary underline-offset-4 hover:underline">Open {b.title} ↗</a>}
       </div>
     </article>
   );
