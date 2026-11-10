@@ -6,7 +6,7 @@ Single scrolling page at `/` (as requested), with a slim top nav jumping to sect
 1. **Intro** — name, role line, warm two-sentence summary, "Connect on LinkedIn" (primary) and "Download CV" (secondary). Location: London, UK.
 2. **Builds** — Daymark as large featured card; AI CFO and MoveMe as two smaller cards. Each: title, status badge (Live / In progress), problem, what I built, what I learned, three skill tags, image placeholder, link when provided. AI CFO notes "All data shown is dummy data."
 3. **In the workshop** — slim strip: News briefing generator (In progress), Group holiday planner (Next up).
-4. **About** — concise version of your background, no employer/organisation names.
+4. **About** — your supplied About text (four short paragraphs: propositions work, building with AI, background range, community and outdoors), used nearly verbatim.
 5. **Credentials and community** — Oxford AI programme, Edinburgh climate transformation exec programme, LUMA human-centred design; languages; social mobility co-chair, gender network leadership, women's financial education dinners.
 6. **Contact** — LinkedIn and location only (no email).
 
