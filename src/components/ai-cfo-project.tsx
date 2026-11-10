@@ -4,7 +4,7 @@ import shot from "@/assets/ai-cfo-dashboard.png.asset.json";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const URL = "https://claude.ai/artifact/VZ5LLxm6A5xPwVEewaVoaL";
-const overview = "A personal CFO that turns bank statements into one view of my money and a ranked list of next best actions.";
+const overview = "A personal CFO that brings all my finances into one view: net worth, spending habits and where I could save.";
 const tags = ["Claude Code", "Data pipeline", "Personal finance"];
 const built = ["spending by category, month by month, plus recurring charges", "a wealth view with net worth across cash, savings, investments, pension and property", "a ranked action list showing the yearly saving of each step", "a bill re-shop with current offers and links"];
 const achieved = ["Found about £4,500 a year in potential savings", "Flagged contracts to renegotiate and subscriptions I didn't need", "Found avoidable fees and interest, and charges I couldn't identify", "A mortgage overview: how much of each payment is interest, and how much room I have to overpay", "Ready-to-send cancel and switch scripts. It drafts them; I decide what gets sent"];
