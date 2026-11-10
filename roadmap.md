@@ -1,3 +1,3 @@
 - [x] Add the short Daymark overview and live app link.
 - [x] Add the uploaded video, preview still and accessible detail dialog.
-- [ ] Verify opening, playback and closing on desktop and mobile.
+- [x] Verify opening, playback and closing on desktop and mobile.
