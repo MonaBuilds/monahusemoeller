@@ -1,6 +1,6 @@
 import { ArrowUpRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import shot from "@/assets/ai-cfo-dashboard.png.asset.json";
+import shot from "@/assets/ai-cfo-phone.jpg.asset.json";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const URL = "https://claude.ai/artifact/VZ5LLxm6A5xPwVEewaVoaL";
@@ -9,7 +9,7 @@ const tags = ["Claude Code", "Data pipeline", "Personal finance"];
 const built = ["spending by category, month by month, plus recurring charges", "a wealth view with net worth across cash, savings, investments, pension and property", "a ranked action list showing the yearly saving of each step", "a bill re-shop with current offers and links"];
 const achieved = ["Found about £4,500 a year in potential savings", "Flagged contracts to renegotiate and subscriptions I didn't need", "Found avoidable fees and interest, and charges I couldn't identify", "A mortgage overview: how much of each payment is interest, and how much room I have to overpay", "Ready-to-send cancel and switch scripts. It drafts them; I decide what gets sent"];
 
-const Shot = () => <img src={shot.url} alt="AI CFO dashboard showing October money in, money out and a 12-month chart, with fictional data" className="w-full rounded-lg border object-contain shadow-soft" />;
+const Shot = () => <img src={shot.url} alt="AI CFO phone dashboard showing October money in, money out and a 12-month chart, with fictional data" className="w-48 rounded-lg border object-contain shadow-soft sm:w-52" />;
 const Block = ({ h, children }: { h: string; children: React.ReactNode }) => <div><h3 className="mb-2 text-xl">{h}</h3><div className="text-sm leading-relaxed text-muted-foreground">{children}</div></div>;
 
 export function AiCfoProject() {
