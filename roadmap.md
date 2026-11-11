@@ -7,5 +7,5 @@
 - [x] Add the So-what demo video and verify playback and closing on desktop and mobile.
 - [x] Update Staying sharp, build labels, About, page title, and remove the CV button; verify the page.
 - [x] Add Hosting & speaking between About and Staying sharp, with a top navigation link.
-- [ ] Verify the hosting and speaking layout and navigation on desktop and mobile.
+- [x] Verify the hosting and speaking layout and navigation on desktop and mobile.
 - [ ] Add hosting and event photos, captions, and three destination links — waiting for the owner's uploads and URLs.
