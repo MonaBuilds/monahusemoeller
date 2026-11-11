@@ -1,0 +1,53 @@
+import { ArrowUpRight, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import preview from "@/assets/so-what-preview.jpg.asset.json";
+
+const APP_URL = "https://why-it-matters-briefing.lovable.app";
+const overview = "A news briefing that asks about your role first, then tells you why each story matters to you.";
+const tags = ["Product design", "AI prompting", "Live data integration"];
+const details = [
+  ["The problem", 'News apps tell you what happened, not what it means for your job, so you still have to work out the "so what" yourself before a meeting.'],
+  ["What I built", "A short AI interview that learns your role, the decision you're facing and who you'll share the news with. It then picks recent stories from a live news source, explains why each one matters to you and writes a talking point you can use."],
+  ["What I learned", "One good question about the reader's decision does more for relevance than five generic settings, and live AI features need guardrails from day one: usage limits, caching and a spending cap."],
+];
+
+export function SoWhatProject() {
+  return (
+    <Dialog>
+      <article className="relative flex flex-col overflow-hidden rounded-lg border bg-card md:col-span-2 md:flex-row">
+        <DialogTrigger asChild>
+          <Button variant="ghost" className="group relative h-auto w-full shrink-0 rounded-none bg-secondary px-8 py-8 hover:bg-secondary md:w-1/2" aria-label="View So-what details">
+            <img src={preview.url} alt="So-what briefing asking what news means for your role" className="aspect-[1/2] w-48 rounded-lg border object-contain shadow-soft sm:w-52" />
+            <span className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground shadow-soft transition-transform motion-safe:group-hover:-translate-y-1"><Play className="size-4" />View details</span>
+          </Button>
+        </DialogTrigger>
+        <div className="flex flex-1 flex-col justify-center gap-5 p-6 md:p-10">
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="text-3xl">So-what</h3>
+            <span className="shrink-0 rounded-full bg-live px-3 py-1 text-xs font-medium text-live-foreground">Live (beta)</span>
+          </div>
+          <p className="text-lg leading-relaxed">{overview}</p>
+          <div className="flex flex-wrap gap-2">{tags.map(tag => <span key={tag} className="rounded-full border px-3 py-1 text-xs text-muted-foreground">{tag}</span>)}</div>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <DialogTrigger asChild><Button className="h-auto whitespace-normal py-3"><Play />View details</Button></DialogTrigger>
+            <Button asChild variant="link" className="px-0"><a href={APP_URL} target="_blank" rel="noopener noreferrer">Try So-what<ArrowUpRight /></a></Button>
+          </div>
+        </div>
+      </article>
+      <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-lg p-6 sm:p-8">
+        <div className="pr-6">
+          <DialogTitle className="text-3xl font-normal tracking-normal">So-what</DialogTitle>
+          <DialogDescription className="mt-3 max-w-xl text-base leading-relaxed">{overview}</DialogDescription>
+        </div>
+        <div className="grid items-start gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="flex justify-center bg-secondary p-4"><img src={preview.url} alt="So-what news briefing welcome screen" className="aspect-[1/2] w-full max-w-64 rounded-md object-contain" /></div>
+          <div className="space-y-6 py-1">
+            {details.map(([heading, text]) => <div key={heading}><h3 className="mb-2 text-xl">{heading}</h3><p className="text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}
+            <Button asChild className="h-auto whitespace-normal py-3"><a href={APP_URL} target="_blank" rel="noopener noreferrer">Try So-what<ArrowUpRight /></a></Button>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

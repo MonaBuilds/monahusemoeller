@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep the Daymark overview and its accessible demo dialog in a dedicated project component so media and detail interactions stay independent of the portfolio page.
+- Keep the So-what overview and accessible detail dialog in a dedicated project component so its media can change independently of the portfolio page.
