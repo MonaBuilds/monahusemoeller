@@ -2,7 +2,7 @@ import { ArrowUpRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import preview from "@/assets/so-what-preview.jpg.asset.json";
-import demo from "@/assets/so-what-briefing-demo.mp4.asset.json";
+import demo from "@/assets/so-what-briefing-demo-sharing.mp4.asset.json";
 
 const APP_URL = "https://why-it-matters-briefing.lovable.app";
 const overview = "A news briefing that asks about your role first, then tells you why each story matters to you.";
