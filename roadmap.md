@@ -4,4 +4,4 @@
 - [x] Replace MoveMe with So-what and update About and the workshop strip.
 - [x] Add the supplied LinkedIn link to both contact buttons.
 - [x] Verify So-what details and links on desktop and mobile.
-- [ ] Add the So-what demo video when the MP4 is uploaded.
+- [x] Add the So-what demo video and verify playback and closing on desktop and mobile.
