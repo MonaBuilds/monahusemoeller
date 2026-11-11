@@ -22,6 +22,16 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const nav = [["builds", "What I've built"], ["hosting", "Hosting & speaking"], ["about", "About"], ["career", "Career"], ["sharp", "Staying sharp"], ["credentials", "Credentials"], ["contact", "Contact"]];
+const brands = ["NatWest", "Tesco", "Barclays", "Investec", "Elixirr", "AlphaSights", "United Nations"];
+const credentials: [string, string[]][] = [
+  ["Education", ["LSE", "HEC Paris", "Freie Universität Berlin", "University of Helsinki"]],
+  ["Scholarships", ["Friedrich-Ebert-Stiftung", "DAAD", "Carlo-Schmid-Programme"]],
+  ["Certificates", ["University of Edinburgh · Climate change transformation", "LUMA · Human-centred design"]],
+  ["Languages", ["German (native)", "English", "French", "Italian (working)", "Spanish (working)"]],
+  ["Community", ["Co-chair, social mobility network", "Leadership team, gender network"]],
+];
+
 type Item = [string, string?];
 const sharp: [string, Item[]][] = [
   ["Courses & learning", [["Oxford Artificial Intelligence Programme", "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme"]]],
@@ -52,7 +62,7 @@ function Index() {
         <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-4 text-sm lg:flex-row lg:items-center lg:justify-between">
           <a href="#top" className="shrink-0 font-serif text-lg">Mona Husemöller</a>
           <div className="flex gap-5 overflow-x-auto whitespace-nowrap text-muted-foreground">
-            {["builds", "about", "career", "hosting", "sharp", "credentials", "contact"].map((s) => <a key={s} href={`#${s}`} className="capitalize hover:text-primary">{s === "sharp" ? "Staying sharp" : s === "hosting" ? "Hosting & speaking" : s}</a>)}
+            {nav.map(([s, label]) => <a key={s} href={`#${s}`} className="hover:text-primary">{label}</a>)}
           </div>
         </nav>
       </header>
@@ -70,12 +80,25 @@ function Index() {
           <img src={portrait.url} alt="Portrait of Mona Husemöller" className="aspect-[3/4] w-40 shrink-0 rounded-lg border object-cover shadow-soft md:w-64" />
         </section>
 
-        <Section id="builds" title="Builds">
+        <div className="border-y bg-card">
+          <div className="mx-auto max-w-5xl px-6 py-8">
+            <p className="mb-5 text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">Worked with and for</p>
+            <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+              {brands.map((b) => <li key={b} className="font-serif text-xl text-muted-foreground md:text-2xl">{b}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <Section id="builds" title="What I've built">
           <div className="grid gap-6 md:grid-cols-2">
             <DaymarkProject />
             <AiCfoProject />
             <SoWhatProject />
           </div>
+        </Section>
+
+        <Section id="hosting" title="Hosting & speaking">
+          <HostingSpeaking />
         </Section>
 
         <div className="border-y bg-muted">
@@ -98,10 +121,6 @@ function Index() {
           <CareerTimeline />
         </Section>
 
-        <Section id="hosting" title="Hosting & speaking" className="pt-0 md:pt-0">
-          <HostingSpeaking />
-        </Section>
-
         <Section id="sharp" title="Staying sharp" className="pt-0 md:pt-0">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {sharp.map(([h, items]) => (
@@ -118,15 +137,11 @@ function Index() {
         </Section>
 
         <Section id="credentials" title="Credentials & community" className="pt-0 md:pt-0">
-          <div className="grid gap-8 text-sm sm:grid-cols-3">
-            {[
-              ["Learning", ["University of Edinburgh executive programme, climate change transformation", "LUMA certificate, human-centred design", "Studied at LSE, Freie Universität Berlin, HEC Paris and the University of Helsinki", "Scholarships: Friedrich-Ebert-Stiftung, German Academic Exchange Service (DAAD), Carlo-Schmid-Programme"]],
-              ["Languages", ["German (native)", "English", "French", "Working Italian and Spanish"]],
-              ["Community", ["Co-chair, social mobility committee", "Leadership team, gender network"]],
-            ].map(([h, items]) => (
-              <div key={h as string}>
-                <h3 className="mb-3 text-lg text-primary">{h as string}</h3>
-                <ul className="space-y-2 text-muted-foreground">{(items as string[]).map((x) => <li key={x}>{x}</li>)}</ul>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {credentials.map(([h, items]) => (
+              <div key={h} className="rounded-2xl border bg-card p-6">
+                <h3 className="mb-4 text-lg text-primary">{h}</h3>
+                <ul className="flex flex-wrap gap-2">{items.map((x) => <li key={x} className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground">{x}</li>)}</ul>
               </div>
             ))}
           </div>
