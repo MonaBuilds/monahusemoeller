@@ -1,7 +1,7 @@
 - [x] Add the short Daymark overview and live app link.
 - [x] Add the uploaded video, preview still and accessible detail dialog.
 - [x] Verify opening, playback and closing on desktop and mobile.
-- [ ] Replace MoveMe with So-what and update About and the workshop strip.
-- [ ] Add the supplied LinkedIn link to both contact buttons.
-- [ ] Verify So-what details and links on desktop and mobile.
+- [x] Replace MoveMe with So-what and update About and the workshop strip.
+- [x] Add the supplied LinkedIn link to both contact buttons.
+- [x] Verify So-what details and links on desktop and mobile.
 - [ ] Add the So-what demo video when the MP4 is uploaded.
