@@ -1,12 +1,13 @@
 import socialMobility from "@/assets/social-mobility-panel.jpg.asset.json";
 import podcast from "@/assets/podcast-jacqueline-frost.jpg.asset.json";
+import mmc from "@/assets/mad-money-club.jpg.asset.json";
 import iwd from "@/assets/iwd-panel.jpg.asset.json";
 import { ArrowUpRight, ImageIcon, Podcast } from "lucide-react";
 
 // Replace pending media and links only with the owner's supplied photos and URLs.
 const speaking: { title: string; audience: string; text: string; link: string; url?: string; photo?: string; position?: string; podcast: boolean }[] = [
-  { title: "Social Mobility Day panel", audience: "Around 800 watching live", text: "A panel with a commercial banking CEO on shifting mindsets. I spoke about believing early in my career that I had to change how I spoke and dressed to succeed, and why organisations need to stop confusing polish with potential.", link: "See post", url: "https://lnkd.in/p/eYyDHvRK", photo: socialMobility.url, position: "object-right", podcast: false },
-  { title: "International Women's Day panel", audience: "Around 800 watching live", text: "A panel with a Group CFO on subtle workplace bias, and why balancing ambition and wellbeing means redefining what leadership looks like.", link: "See post", url: "https://lnkd.in/p/eTNqvbxf", photo: iwd.url, podcast: false },
+  { title: "Social Mobility Day panel", audience: "Executive panel", text: "A panel with a commercial banking CEO on shifting mindsets. I spoke about believing early in my career that I had to change how I spoke and dressed to succeed, and why organisations need to stop confusing polish with potential.", link: "See post", url: "https://lnkd.in/p/eYyDHvRK", photo: socialMobility.url, position: "object-right", podcast: false },
+  { title: "International Women's Day panel", audience: "Executive panel", text: "A panel with a Group CFO on subtle workplace bias, and why balancing ambition and wellbeing means redefining what leadership looks like.", link: "See post", url: "https://lnkd.in/p/eTNqvbxf", photo: iwd.url, podcast: false },
   { title: "Podcast with Jacqueline Frost", audience: "Podcast conversation", text: "A conversation on career change, social mobility, resilience and why growth often means leaving behind the version of yourself that once felt safe.", link: "Listen", url: "https://www.buzzsprout.com/2220741/episodes/19156872-s3-e14-epic-thinking-with-mona-husemoller", photo: podcast.url, podcast: true },
 ];
 
@@ -33,7 +34,7 @@ export function HostingSpeaking() {
   return (
     <div className="space-y-8">
       <article className="grid overflow-hidden rounded-lg border bg-card md:grid-cols-2">
-        <div className="md:[&>div]:aspect-auto md:[&>div]:h-full md:min-h-72 [&>div]:h-full"><PendingPhoto label="Hosting photo to come" /></div>
+        <div className="md:min-h-72 md:[&>img]:aspect-auto md:[&>img]:h-full"><img src={mmc.url} alt="Mad Money Club dinner in London" className="aspect-[4/3] w-full object-cover" /></div>
         <div className="p-6 md:p-8">
           <p className="mb-3 text-sm font-medium text-primary">Founding host</p>
           <h3 className="text-2xl">Mad Money Club, London</h3>
