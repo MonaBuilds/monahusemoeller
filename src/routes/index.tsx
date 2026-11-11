@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DaymarkProject } from "@/components/daymark-project";
 import { AiCfoProject } from "@/components/ai-cfo-project";
 import { SoWhatProject } from "@/components/so-what-project";
+import portrait from "@/assets/mona-portrait.png.asset.json";
 
 const LINKEDIN = "https://www.linkedin.com/in/monahusemoller";
 const CV = "#"; // Sample: replace with CV PDF
@@ -55,7 +56,8 @@ function Index() {
         </nav>
       </header>
       <main id="top">
-        <section className="mx-auto max-w-5xl px-6 pb-16 pt-20 md:pt-32">
+        <section className="mx-auto flex max-w-5xl flex-col-reverse gap-10 px-6 pb-16 pt-20 md:flex-row md:items-center md:justify-between md:pt-32">
+          <div>
           <p className="mb-6 text-sm uppercase tracking-[0.2em] text-primary">London, UK</p>
           <h1 className="text-5xl leading-tight md:text-7xl">Mona Husemöller</h1>
           <p className="mt-4 max-w-2xl text-xl text-muted-foreground md:text-2xl">Customer proposition and growth lead in financial services, building with AI.</p>
@@ -64,6 +66,8 @@ function Index() {
             <a href={LINKEDIN} className={primary}>Connect on LinkedIn</a>
             <a href={CV} className={secondary}>Download CV</a>
           </div>
+          </div>
+          <img src={portrait.url} alt="Portrait of Mona Husemöller" className="aspect-[3/4] w-40 shrink-0 rounded-lg border object-cover shadow-soft md:w-64" />
         </section>
 
         <Section id="builds" title="Builds">
