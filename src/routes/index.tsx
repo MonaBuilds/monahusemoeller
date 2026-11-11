@@ -61,8 +61,8 @@ function Index() {
           <div>
           <p className="mb-6 text-sm uppercase tracking-[0.2em] text-primary">London, UK</p>
           <h1 className="text-5xl leading-tight md:text-7xl">Mona Husemöller</h1>
-          <p className="mt-4 max-w-2xl text-xl text-muted-foreground md:text-2xl">Customer proposition and growth lead in financial services, building with AI.</p>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed">I turn real customer needs into financial products and journeys that help people build wealth, with a particular focus on women's financial confidence. Lately I also build working products with AI and share the process in public.</p>
+          <p className="mt-4 max-w-2xl text-xl text-muted-foreground md:text-2xl">Customer proposition and growth leader in financial services.</p>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed">I turn customer needs into products people actually use, and I build my own ideas with AI.</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href={LINKEDIN} className={primary}>Connect on LinkedIn</a>
           </div>
