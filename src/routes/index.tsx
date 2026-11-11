@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DaymarkProject } from "@/components/daymark-project";
 import { AiCfoProject } from "@/components/ai-cfo-project";
 import { SoWhatProject } from "@/components/so-what-project";
+import { HostingSpeaking } from "@/components/hosting-speaking";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
 const LINKEDIN = "https://www.linkedin.com/in/monahusemoller";
@@ -36,7 +37,7 @@ const secondary = `${btn} border border-primary/40 text-primary hover:bg-seconda
 
 function Section({ id, title, children, className = "" }: { id: string; title: string; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} className={`mx-auto max-w-5xl px-6 py-16 md:py-24 ${className}`}>
+    <section id={id} className={`mx-auto max-w-5xl scroll-mt-28 px-6 py-16 md:py-24 ${className}`}>
       <h2 className="mb-10 text-3xl md:text-4xl">{title}</h2>
       {children}
     </section>
@@ -47,10 +48,10 @@ function Index() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 text-sm">
-          <a href="#top" className="font-serif text-lg">Mona Husemöller</a>
-          <div className="hidden gap-6 text-muted-foreground sm:flex">
-            {["builds", "about", "sharp", "credentials", "contact"].map((s) => <a key={s} href={`#${s}`} className="capitalize hover:text-primary">{s === "sharp" ? "Staying sharp" : s}</a>)}
+        <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-4 text-sm lg:flex-row lg:items-center lg:justify-between">
+          <a href="#top" className="shrink-0 font-serif text-lg">Mona Husemöller</a>
+          <div className="flex gap-5 overflow-x-auto whitespace-nowrap text-muted-foreground">
+            {["builds", "about", "hosting", "sharp", "credentials", "contact"].map((s) => <a key={s} href={`#${s}`} className="capitalize hover:text-primary">{s === "sharp" ? "Staying sharp" : s === "hosting" ? "Hosting & speaking" : s}</a>)}
           </div>
         </nav>
       </header>
@@ -90,6 +91,10 @@ function Index() {
             <p>I started in research and policy at an international organisation and a political foundation, then moved through a start-up, retail and management consulting across Europe, Africa and Asia. That range is why I start with the customer's context before the product.</p>
              <p>I host a London dinner series bringing financial education to women and nurture the community around it. I also co-chair a social mobility network and sit on the leadership team of a gender network, so that women and people from less advantaged backgrounds get the same opportunities. Outside work I hike, cycle and ride horses through new countries.</p>
           </div>
+        </Section>
+
+        <Section id="hosting" title="Hosting & speaking" className="pt-0 md:pt-0">
+          <HostingSpeaking />
         </Section>
 
         <Section id="sharp" title="Staying sharp" className="pt-0 md:pt-0">
