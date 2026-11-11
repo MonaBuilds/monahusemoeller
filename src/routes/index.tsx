@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DaymarkProject } from "@/components/daymark-project";
 import { AiCfoProject } from "@/components/ai-cfo-project";
 import { SoWhatProject } from "@/components/so-what-project";
+import { CareerTimeline } from "@/components/career-timeline";
 import { HostingSpeaking } from "@/components/hosting-speaking";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
@@ -51,7 +52,7 @@ function Index() {
         <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-4 text-sm lg:flex-row lg:items-center lg:justify-between">
           <a href="#top" className="shrink-0 font-serif text-lg">Mona Husemöller</a>
           <div className="flex gap-5 overflow-x-auto whitespace-nowrap text-muted-foreground">
-            {["builds", "about", "hosting", "sharp", "credentials", "contact"].map((s) => <a key={s} href={`#${s}`} className="capitalize hover:text-primary">{s === "sharp" ? "Staying sharp" : s === "hosting" ? "Hosting & speaking" : s}</a>)}
+            {["builds", "about", "career", "hosting", "sharp", "credentials", "contact"].map((s) => <a key={s} href={`#${s}`} className="capitalize hover:text-primary">{s === "sharp" ? "Staying sharp" : s === "hosting" ? "Hosting & speaking" : s}</a>)}
           </div>
         </nav>
       </header>
@@ -93,6 +94,10 @@ function Index() {
           </div>
         </Section>
 
+        <Section id="career" title="Career" className="pt-0 md:pt-0">
+          <CareerTimeline />
+        </Section>
+
         <Section id="hosting" title="Hosting & speaking" className="pt-0 md:pt-0">
           <HostingSpeaking />
         </Section>
@@ -115,9 +120,9 @@ function Index() {
         <Section id="credentials" title="Credentials & community" className="pt-0 md:pt-0">
           <div className="grid gap-8 text-sm sm:grid-cols-3">
             {[
-              ["Learning", ["University of Edinburgh executive programme, climate change transformation", "LUMA certificate, human-centred design", "Studied at LSE, Freie Universität Berlin, HEC Paris and the University of Helsinki"]],
+              ["Learning", ["University of Edinburgh executive programme, climate change transformation", "LUMA certificate, human-centred design", "Studied at LSE, Freie Universität Berlin, HEC Paris and the University of Helsinki", "Scholarships: Friedrich-Ebert-Stiftung, German Academic Exchange Service (DAAD), Carlo-Schmid-Programme"]],
               ["Languages", ["German (native)", "English", "French", "Working Italian and Spanish"]],
-              ["Community", ["Co-chair, social mobility committee", "Leadership team, gender network", "Co-host, financial education dinners for women"]],
+              ["Community", ["Co-chair, social mobility committee", "Leadership team, gender network"]],
             ].map(([h, items]) => (
               <div key={h as string}>
                 <h3 className="mb-3 text-lg text-primary">{h as string}</h3>
