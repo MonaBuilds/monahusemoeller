@@ -5,4 +5,4 @@
 - [x] Add the supplied LinkedIn link to both contact buttons.
 - [x] Verify So-what details and links on desktop and mobile.
 - [x] Add the So-what demo video and verify playback and closing on desktop and mobile.
-- [ ] Update Staying sharp, build labels, About, page title, and remove the CV button; verify the page.
+- [x] Update Staying sharp, build labels, About, page title, and remove the CV button; verify the page.
