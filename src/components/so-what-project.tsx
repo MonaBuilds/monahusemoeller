@@ -31,7 +31,7 @@ export function SoWhatProject() {
           <p className="text-lg leading-relaxed">{overview}</p>
           <div className="flex flex-wrap gap-2">{tags.map(tag => <span key={tag} className="rounded-full border px-3 py-1 text-xs text-muted-foreground">{tag}</span>)}</div>
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <DialogTrigger asChild><Button className="h-auto whitespace-normal py-3"><Play />Watch demo</Button></DialogTrigger>
+             <DialogTrigger asChild><Button className="h-auto whitespace-normal py-3"><Play />View details</Button></DialogTrigger>
             <Button asChild variant="link" className="px-0"><a href={APP_URL} target="_blank" rel="noopener noreferrer">Try So-what<ArrowUpRight /></a></Button>
           </div>
         </div>
