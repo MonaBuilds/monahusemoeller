@@ -39,7 +39,6 @@ export function HostingSpeaking() {
           <p className="mb-3 text-sm font-medium text-primary">Founding host</p>
           <h3 className="text-2xl">Mad Money Club, London</h3>
           <p className="mt-4 leading-relaxed text-muted-foreground">I launched and host the London dinner series of Mad Money Club, where women talk openly about money and build the confidence to make their own financial decisions. Recent dinners include "Becoming a Woman Who Invests" and "The Long Game: Planning Wealth Beyond Work".</p>
-          <PendingLink>See event</PendingLink>
         </div>
       </article>
 
