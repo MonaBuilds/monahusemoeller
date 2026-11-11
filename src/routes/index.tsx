@@ -5,14 +5,13 @@ import { SoWhatProject } from "@/components/so-what-project";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
 const LINKEDIN = "https://www.linkedin.com/in/monahusemoller";
-const CV = "#"; // Sample: replace with CV PDF
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mona Husemöller — Financial services & AI builder" },
+      { title: "Mona Husemöller | Financial services and AI builder" },
       { name: "description", content: "Customer propositions in financial services, a focus on women's financial confidence, and products built with AI." },
-      { property: "og:title", content: "Mona Husemöller — Financial services & AI builder" },
+      { property: "og:title", content: "Mona Husemöller | Financial services and AI builder" },
       { property: "og:description", content: "Customer propositions in financial services and products built with AI." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -23,8 +22,8 @@ export const Route = createFileRoute("/")({
 
 type Item = [string, string?];
 const sharp: [string, Item[]][] = [
-  ["Courses & learning", [["Oxford Artificial Intelligence Programme", "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme"], ["Lovable SheBuilds (current)"]]],
-  ["Hackathons & events", [["Sample: hackathon or talk name and year"]]],
+  ["Courses & learning", [["Oxford Artificial Intelligence Programme", "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme"]]],
+  ["Hackathons & events", [["Lovable SheBuilds (current)"]]],
   ["Books", [["Empire of AI"], ["The Coming Wave"], ["The Singularity Is Nearer"], ["Homo Deus"], ["21 Lessons for the 21st Century"]]],
   ["Podcasts", [["Lenny's Podcast", "https://www.lennyspodcast.com"], ["Hard Fork", "https://www.nytimes.com/column/hard-fork"], ["Big Technology Podcast", "https://www.bigtechnology.com"], ["How I AI", "https://www.youtube.com/@howiaipodcast"]]],
   ["Newsletters & blogs", [["Lenny's Newsletter", "https://www.lennysnewsletter.com"], ["Linas's Newsletter", "https://linas.substack.com"], ["The Rundown AI & Tech", "https://www.therundown.ai"], ["TLDR & TLDR AI", "https://tldr.tech"]]],
@@ -64,7 +63,6 @@ function Index() {
           <p className="mt-8 max-w-2xl text-lg leading-relaxed">I turn real customer needs into financial products and journeys that help people build wealth, with a particular focus on women's financial confidence. Lately I also build working products with AI and share the process in public.</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href={LINKEDIN} className={primary}>Connect on LinkedIn</a>
-            <a href={CV} className={secondary}>Download CV</a>
           </div>
           </div>
           <img src={portrait.url} alt="Portrait of Mona Husemöller" className="aspect-[3/4] w-40 shrink-0 rounded-lg border object-cover shadow-soft md:w-64" />
@@ -90,7 +88,7 @@ function Index() {
             <p>I work in financial services, shaping customer propositions and the digital journeys around them: what customers get, what it costs and how it feels to use. I have led this for small business owners and now for people building wealth, working with product, design, technology and risk teams to take ideas from business case to launch.</p>
             <p>I also build with AI. I pick a pain point I run into myself, write the spec and build a working version. I've built a life operating system, and I'm building a personal CFO dashboard and a news briefing that explains why each story matters to you, with a group holiday planner next. It suits my curiosity and my habit of fixing what annoys me.</p>
             <p>I started in research and policy at an international organisation and a political foundation, then moved through a start-up, retail and management consulting across Europe, Africa and Asia. That range is why I start with the customer's context before the product.</p>
-            <p>I also help run financial education dinners for women, co-chair a social mobility network and sit on the leadership team of a gender network, so that women and people from less advantaged backgrounds get the same opportunities. Outside work I hike, cycle and ride horses through new countries.</p>
+             <p>I host a London dinner series bringing financial education to women and nurture the community around it. I also co-chair a social mobility network and sit on the leadership team of a gender network, so that women and people from less advantaged backgrounds get the same opportunities. Outside work I hike, cycle and ride horses through new countries.</p>
           </div>
         </Section>
 
