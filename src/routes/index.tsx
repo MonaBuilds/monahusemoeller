@@ -97,16 +97,16 @@ function Index() {
           </div>
         </Section>
 
-        <Section id="hosting" title="Hosting & speaking">
-          <HostingSpeaking />
-        </Section>
-
         <div className="border-y bg-muted">
           <div className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-6 text-sm sm:flex-row sm:items-center sm:gap-8">
             <span className="font-serif text-lg">In the workshop</span>
             <span>Group holiday planner <span className="ml-1 text-xs text-muted-foreground">Next up</span></span>
           </div>
         </div>
+
+        <Section id="hosting" title="Hosting & speaking">
+          <HostingSpeaking />
+        </Section>
 
         <Section id="about" title="About">
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
