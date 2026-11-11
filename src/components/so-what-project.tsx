@@ -9,7 +9,7 @@ const overview = "A news briefing that asks about your role first, then tells yo
 const tags = ["Product design", "AI prompting", "Live data integration"];
 const details = [
   ["The problem", 'News apps tell you what happened, not what it means for your job, so you still have to work out the "so what" yourself before a meeting.'],
-  ["What I built", "A short AI interview that learns your role, the decision you're facing and who you'll share the news with. It then picks recent stories from a live news source, explains why each one matters to you and writes a talking point you can use."],
+  ["What I built", "A short AI interview that learns your role, the decision you're facing and who you'll share the news with. It then picks recent stories from a live news source, explains why each one matters to you and writes a talking point you can use. A Share button sends any story, with its summary, talking point and source link, straight to WhatsApp, Slack, Teams or email."],
   ["What I learned", "One good question about the reader's decision does more for relevance than five generic settings, and live AI features need guardrails from day one: usage limits, caching and a spending cap."],
 ];
 
