@@ -5,7 +5,7 @@ import demo from "@/assets/daymark-demo.mp4.asset.json";
 import preview from "@/assets/daymark-preview.jpg.asset.json";
 
 const DAYMARK_URL = "https://getdaymark.lovable.app";
-const overview = "A calm life operating system connecting long-term goals to daily plans.";
+const overview = "A calm life operating system that pulls together my calendar, daily to-dos and actionable emails. It connects to my AI assistant, which can help plan and manage my day with my approval.";
 const tags = ["Product design", "AI-assisted build", "Agent integration"];
 
 export function DaymarkProject() {

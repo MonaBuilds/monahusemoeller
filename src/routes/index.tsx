@@ -105,7 +105,7 @@ function Index() {
           <img src={portrait.url} alt="Portrait of Mona Husemöller" fetchPriority="high" className="reveal aspect-[3/4] w-56 shrink-0 rounded-lg object-cover shadow-soft sm:w-64 md:w-80" />
         </section>
 
-        <Section id="builds" kicker="Selected work" title={<>Projects from idea to <Em>working software</Em></>}>
+        <Section id="builds" kicker="Selected work" title={<>Projects from idea to <Em>working product</Em></>}>
           <div className="grid gap-20 md:gap-28">
             <DaymarkProject />
             <AiCfoProject />
