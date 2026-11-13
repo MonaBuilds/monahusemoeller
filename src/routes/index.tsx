@@ -29,7 +29,7 @@ const credentials: [string, string[]][] = [
   ["Scholarships", ["Friedrich-Ebert-Stiftung", "DAAD", "Carlo-Schmid-Programme"]],
   ["Certificates", ["University of Edinburgh · Climate change transformation", "LUMA · Human-centred design"]],
   ["Languages", ["German (native)", "English", "French", "Italian (working)", "Spanish (working)"]],
-  ["Community", ["Co-chair, social mobility network", "Leadership team, gender network"]],
+  ["Community", ["Co-chair, social mobility network", "Leadership team, gender network", "AI After 5", "Women Defining AI"]],
 ];
 
 const about: [string, string][] = [
