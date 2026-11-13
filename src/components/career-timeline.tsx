@@ -10,7 +10,7 @@ const items: [string, string, string][] = [
   ["Policy Research, Friedrich-Ebert-Stiftung", "2008–2010", "Policy work for the foundation in Berlin, Johannesburg and London."],
 ];
 
-const journey = ["Policy & human rights", "Commercial scale-up", "Strategy consulting", "Corporate strategy", "Customer propositions", "AI builder"];
+const journey = ["Policy & human rights", "Commercial scale\u2011up", "Strategy consulting", "Corporate strategy", "Customer propositions", "AI builder"];
 
 export function CareerTimeline() {
   return (
