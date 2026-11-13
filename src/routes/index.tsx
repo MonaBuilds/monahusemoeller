@@ -32,6 +32,13 @@ const credentials: [string, string[]][] = [
   ["Community", ["Co-chair, social mobility network", "Leadership team, gender network"]],
 ];
 
+const about: [string, string][] = [
+  ["Customer proposition leader", "I work in financial services, shaping customer propositions and the digital journeys around them: what customers get, why they choose it and how it feels to use. I have led this for small business owners and now for people building wealth, working with product, design, technology and risk teams to take ideas from business case to launch."],
+  ["Builder with AI", "I pick a pain point I run into myself, write the spec and build a working version. I've built a life operating system, and I'm building a personal CFO dashboard and a news briefing that explains why each story matters to you, with a group holiday planner next. It suits my curiosity and my habit of fixing what annoys me."],
+  ["Citizen of the world and adventurer", "I started in research and policy at the UN Refugee Agency and the Friedrich-Ebert-Stiftung, then moved through a start-up, retail and management consulting across Europe, Africa and Asia before landing in financial services. Outside work I keep exploring: I hike, cycle and ride horses through new countries."],
+  ["Community builder", "I host a London dinner series bringing financial education to women and nurture the community around it. I also co-chair a social mobility network and sit on the leadership team of a gender network, so that women and people from less advantaged backgrounds get the same opportunities."],
+];
+
 type Item = [string, string?];
 const sharp: [string, Item[]][] = [
   ["Courses & learning", [["Oxford Artificial Intelligence Programme", "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme"]]],
@@ -109,11 +116,13 @@ function Index() {
         </Section>
 
         <Section id="about" title="About">
-          <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
-            <p>I work in financial services, shaping customer propositions and the digital journeys around them: what customers get, what it costs and how it feels to use. I have led this for small business owners and now for people building wealth, working with product, design, technology and risk teams to take ideas from business case to launch.</p>
-            <p>I also build with AI. I pick a pain point I run into myself, write the spec and build a working version. I've built a life operating system, and I'm building a personal CFO dashboard and a news briefing that explains why each story matters to you, with a group holiday planner next. It suits my curiosity and my habit of fixing what annoys me.</p>
-            <p>I started in research and policy at an international organisation and a political foundation, then moved through a start-up, retail and management consulting across Europe, Africa and Asia. That range is why I start with the customer's context before the product.</p>
-             <p>I host a London dinner series bringing financial education to women and nurture the community around it. I also co-chair a social mobility network and sit on the leadership team of a gender network, so that women and people from less advantaged backgrounds get the same opportunities. Outside work I hike, cycle and ride horses through new countries.</p>
+          <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
+            {about.map(([h, t]) => (
+              <div key={h}>
+                <h3 className="mb-3 text-xl text-primary">{h}</h3>
+                <p className="text-lg leading-relaxed">{t}</p>
+              </div>
+            ))}
           </div>
         </Section>
 
