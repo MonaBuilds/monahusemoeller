@@ -4,7 +4,8 @@ import { AiCfoProject } from "@/components/ai-cfo-project";
 import { SoWhatProject } from "@/components/so-what-project";
 import { CareerTimeline } from "@/components/career-timeline";
 import { HostingSpeaking } from "@/components/hosting-speaking";
-import { GraduationCap, Trophy, BookOpen, Mic, Mail, Youtube, Briefcase, Sparkles, Globe, Users, ImageIcon } from "lucide-react";
+import { useEffect } from "react";
+import { ImageIcon } from "lucide-react";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
 const LINKEDIN = "https://www.linkedin.com/in/monahusemoller";
@@ -23,12 +24,15 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const nav = [["builds", "What I've built"], ["hosting", "Hosting & speaking"], ["about", "About"], ["career", "Career"], ["sharp", "Staying sharp"], ["credentials", "Credentials"], ["contact", "Contact"]];
-const brands = ["NatWest", "Tesco", "Barclays", "Investec", "Elixirr", "AlphaSights", "United Nations"];
-const credentials: [string, string[]][] = [
-  ["Education", ["LSE", "HEC Paris", "Freie Universität Berlin", "University of Helsinki"]],
-  ["Scholarships", ["Friedrich-Ebert-Stiftung", "DAAD", "Carlo-Schmid-Programme"]],
-  ["Certificates", ["University of Edinburgh · Climate change transformation", "LUMA · Human-centred design"]],
+const nav = [["builds", "Work"], ["hosting", "Hosting"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["contact", "Contact"]];
+
+const learning: [string, string[]][] = [
+  ["Courses and programmes", ["Oxford AI Programme (University of Oxford)", "Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
+  ["Hackathons", ["🥈 2nd place · AI After 5 × Corgi Cafe", "Lovable SheBuilds (Nov 2026)", "Lovable hackathon"]],
+  ["Scholarships", ["Friedrich-Ebert-Stiftung", "German Academic Exchange Service (DAAD)", "Carlo-Schmid-Programme"]],
+  ["Studied at", ["LSE", "Freie Universität Berlin", "HEC Paris", "University of Helsinki"]],
+];
+const chips: [string, string[]][] = [
   ["Languages", ["German (native)", "English", "French", "Italian (working)", "Spanish (working)"]],
   ["Community", ["Co-chair, social mobility network", "Leadership team, gender network", "AI After 5", "Women Defining AI"]],
 ];
@@ -41,142 +45,141 @@ const about: [string, string][] = [
 ];
 
 type Item = [string, string?];
-const sharp: [string, Item[]][] = [
-  ["Courses & learning", [["Oxford Artificial Intelligence Programme", "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme"]]],
-  ["Hackathons & events", [["🥈 2nd place · AI After 5 × Corgi Cafe hackathon"], ["Lovable SheBuilds"], ["Lovable hackathon"]]],
+const reading: [string, Item[]][] = [
   ["Books", [["Empire of AI"], ["The Coming Wave"], ["The Singularity Is Nearer"], ["Homo Deus"], ["21 Lessons for the 21st Century"]]],
   ["Podcasts", [["Lenny's Podcast", "https://www.lennyspodcast.com"], ["Hard Fork", "https://www.nytimes.com/column/hard-fork"], ["Big Technology Podcast", "https://www.bigtechnology.com"]]],
   ["Newsletters & blogs", [["Lenny's Newsletter", "https://www.lennysnewsletter.com"], ["Linas's Newsletter", "https://linas.substack.com"], ["The Rundown AI & Tech", "https://www.therundown.ai"], ["TLDR & TLDR AI", "https://tldr.tech"]]],
   ["YouTube", [["How I AI", "https://www.youtube.com/@howiaipodcast/videos"], ["Tina Huang", "https://www.youtube.com/@TinaHuang1"], ["Jeff Su", "https://www.youtube.com/@JeffSu"], ["Silicon Valley Girl", "https://www.youtube.com/@SiliconValleyGirl"], ["The Tiger Sisters", "https://www.youtube.com/@tigersisterspodcast"]]],
 ];
 
-const sharpIcons: Record<string, typeof Trophy> = { "Courses & learning": GraduationCap, "Hackathons & events": Trophy, Books: BookOpen, Podcasts: Mic, "Newsletters & blogs": Mail, YouTube: Youtube };
-const aboutIcons = [Briefcase, Sparkles, Globe, Users];
-const aboutPhoto = [true, true, true, false];
-
 const btn = "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const primary = `${btn} bg-primary text-primary-foreground hover:shadow-soft`;
 const secondary = `${btn} border border-primary/40 text-primary hover:bg-secondary`;
 
-function Section({ id, title, children, className = "" }: { id: string; title: string; children: React.ReactNode; className?: string }) {
+function Section({ id, kicker, title, children, className = "" }: { id: string; kicker: string; title: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} className={`mx-auto max-w-5xl scroll-mt-28 px-6 py-16 md:py-24 ${className}`}>
-      <h2 className="mb-10 text-3xl md:text-4xl">{title}</h2>
-      {children}
+    <section id={id} className={`scroll-mt-28 border-t ${className}`}>
+      <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
+        <p className="reveal mb-4 text-xs uppercase tracking-[0.25em] text-muted-foreground">{kicker}</p>
+        <h2 className="reveal mb-14 max-w-3xl text-4xl leading-tight md:text-5xl">{title}</h2>
+        {children}
+      </div>
     </section>
   );
 }
 
+const Em = ({ children }: { children: React.ReactNode }) => <em className="font-serif italic text-primary">{children}</em>;
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) return els.forEach((e) => e.classList.add("is-visible"));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+}
+
 function Index() {
+  useReveal();
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
         <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-4 text-sm lg:flex-row lg:items-center lg:justify-between">
           <a href="#top" className="shrink-0 font-serif text-lg">Mona Husemöller</a>
-          <div className="flex gap-5 overflow-x-auto whitespace-nowrap text-muted-foreground">
+          <div className="flex gap-6 overflow-x-auto whitespace-nowrap text-muted-foreground">
             {nav.map(([s, label]) => <a key={s} href={`#${s}`} className="hover:text-primary">{label}</a>)}
           </div>
         </nav>
       </header>
       <main id="top">
-        <section className="mx-auto flex max-w-5xl flex-col-reverse gap-10 px-6 pb-16 pt-20 md:flex-row md:items-center md:justify-between md:pt-32">
-          <div>
-          <p className="mb-6 text-sm uppercase tracking-[0.2em] text-primary">London, UK</p>
-          <h1 className="text-5xl leading-tight md:text-7xl">Mona Husemöller</h1>
-          <p className="mt-4 max-w-2xl text-xl text-muted-foreground md:text-2xl">Customer-led products and growth. Curious learner. Builder with AI.</p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a href={LINKEDIN} className={primary}>Connect on LinkedIn</a>
+        <section className="mx-auto flex max-w-5xl flex-col-reverse gap-12 px-6 pb-24 pt-16 md:flex-row md:items-end md:justify-between md:pt-28">
+          <div className="reveal">
+            <p className="mb-8 text-xs uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">Customer proposition and growth · Financial services · London</p>
+            <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-8xl">Mona<br />Husemöller</h1>
+            <p className="mt-8 max-w-xl font-serif text-2xl leading-snug md:text-3xl">Customer-led products and growth. Curious learner. <Em>Builder with AI.</Em></p>
+            <div className="mt-10"><a href={LINKEDIN} className={primary}>Connect on LinkedIn</a></div>
           </div>
-          </div>
-          <img src={portrait.url} alt="Portrait of Mona Husemöller" className="aspect-[3/4] w-40 shrink-0 rounded-lg border object-cover shadow-soft md:w-64" />
+          <img src={portrait.url} alt="Portrait of Mona Husemöller" fetchPriority="high" className="reveal aspect-[3/4] w-56 shrink-0 rounded-lg object-cover shadow-soft sm:w-64 md:w-80" />
         </section>
 
-        <div className="border-y bg-card">
-          <div className="mx-auto max-w-5xl px-6 py-8">
-            <p className="mb-5 text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">Worked with and for</p>
-            <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-              {brands.map((b) => <li key={b} className="font-serif text-xl text-muted-foreground md:text-2xl">{b}</li>)}
-            </ul>
-          </div>
-        </div>
-
-        <Section id="builds" title="What I've built">
-          <div className="grid gap-6 md:grid-cols-2">
+        <Section id="builds" kicker="Selected work" title={<>Projects from idea to <Em>working software</Em></>}>
+          <div className="grid gap-20 md:gap-28">
             <DaymarkProject />
             <AiCfoProject />
             <SoWhatProject />
           </div>
+          <p className="reveal mt-20 border-t pt-6 text-sm text-muted-foreground"><span className="mr-3 font-serif text-lg text-foreground">In the workshop</span>Group holiday planner · Next up</p>
         </Section>
 
-        <div className="border-y bg-muted">
-          <div className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-6 text-sm sm:flex-row sm:items-center sm:gap-8">
-            <span className="font-serif text-lg">In the workshop</span>
-            <span>Group holiday planner <span className="ml-1 text-xs text-muted-foreground">Next up</span></span>
-          </div>
-        </div>
-
-        <Section id="hosting" title="Hosting & speaking">
+        <Section id="hosting" kicker="Community & speaking" title={<>Rooms I <Em>bring together</Em></>}>
           <HostingSpeaking />
         </Section>
 
-        <Section id="about" title="About">
-          <div className="grid gap-5 md:grid-cols-2">
-            {about.map(([h, t], i) => {
-              const I = aboutIcons[i] ?? Users;
-              return (
-                <article key={h} className="flex flex-col overflow-hidden rounded-2xl border bg-card">
-                  {aboutPhoto[i] && (
-                    <div className="flex aspect-[16/9] flex-col items-center justify-center gap-2 bg-secondary text-sm text-muted-foreground">
-                      <ImageIcon className="h-6 w-6" aria-hidden />
-                      Photo to come
-                    </div>
-                  )}
-                  <div className="p-6 md:p-7">
-                    <h3 className="mb-3 flex items-center gap-2 text-xl text-primary"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary"><I className="h-4 w-4" aria-hidden /></span>{h}</h3>
-                    <p className="leading-relaxed">{t}</p>
+        <Section id="about" kicker="Background" title={<>A little <Em>more about me</Em></>}>
+          <div className="grid gap-x-16 gap-y-14 md:grid-cols-2">
+            {about.map(([h, t], i) => (
+              <article key={h} className="reveal">
+                <h3 className="mb-4 text-2xl text-primary">{h}</h3>
+                <p className="leading-relaxed">{t}</p>
+                {i === 2 && (
+                  <div className="mt-6 flex aspect-[16/9] flex-col items-center justify-center gap-2 rounded-lg bg-secondary text-sm text-muted-foreground">
+                    <ImageIcon className="h-6 w-6" aria-hidden />Travel photo to come
                   </div>
-                </article>
-              );
-            })}
-          </div>
-        </Section>
-
-        <Section id="career" title="My squiggly career" className="pt-0 md:pt-0">
-          <CareerTimeline />
-        </Section>
-
-        <Section id="sharp" title="Staying sharp" className="pt-0 md:pt-0">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {sharp.map(([h, items]) => (
-              <div key={h} className="rounded-2xl border bg-card p-6">
-                <h3 className="mb-3 flex items-center gap-2 text-lg text-primary">{(() => { const I = sharpIcons[h]; return I ? <span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary"><I className="h-4 w-4" aria-hidden /></span> : null; })()}{h}</h3>
-                <ul className="space-y-2 text-sm">{items.map(([x, url]) => (
-                  <li key={x}>
-                    {x.startsWith("🥈") ? <span className="inline-flex rounded-full bg-accent px-3 py-1 font-medium text-accent-foreground">{x}</span> : url ? <a href={url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-primary hover:underline">{x} ↗</a> : x}
-                  </li>
-                ))}</ul>
-              </div>
+                )}
+              </article>
             ))}
           </div>
         </Section>
 
-        <Section id="credentials" title="Credentials & community" className="pt-0 md:pt-0">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {credentials.map(([h, items]) => (
-              <div key={h} className="rounded-2xl border bg-card p-6">
-                <h3 className="mb-4 text-lg text-primary">{h}</h3>
+        <Section id="career" kicker="The journey" title={<>From refugee protection <Em>to customer strategy</Em></>}>
+          <CareerTimeline />
+        </Section>
+
+        <Section id="learning" kicker="Craft & inquiry" title={<>Always <Em>learning</Em></>}>
+          <p className="reveal -mt-8 mb-14 text-lg text-muted-foreground">By studying, building, reading and listening.</p>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
+            {learning.map(([h, items]) => (
+              <div key={h} className="reveal">
+                <h3 className="mb-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-primary">{h}</h3>
+                <ul className="space-y-3 text-sm leading-snug">{items.map((x) => (
+                  <li key={x}>{x.startsWith("🥈") ? <span className="inline-flex rounded-full bg-accent px-3 py-1 font-medium text-accent-foreground">{x}</span> : x}</li>
+                ))}</ul>
+              </div>
+            ))}
+          </div>
+          <div className="reveal mt-20">
+            <h3 className="mb-6 text-2xl">On my reading and listening list</h3>
+            <dl className="divide-y border-y">
+              {reading.map(([h, items]) => (
+                <div key={h} className="grid gap-2 py-5 md:grid-cols-[10rem_1fr]">
+                  <dt className="text-xs font-medium uppercase tracking-[0.2em] text-primary">{h}</dt>
+                  <dd className="text-sm leading-relaxed">{items.map(([x, url], j) => (
+                    <span key={x}>{j > 0 && <span className="mx-2 text-muted-foreground">·</span>}{url ? <a href={url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-primary hover:underline">{x}</a> : x}</span>
+                  ))}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="reveal mt-16 grid gap-10 md:grid-cols-2">
+            {chips.map(([h, items]) => (
+              <div key={h}>
+                <h3 className="mb-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-primary">{h}</h3>
                 <ul className="flex flex-wrap gap-2">{items.map((x) => <li key={x} className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground">{x}</li>)}</ul>
               </div>
             ))}
           </div>
         </Section>
 
-        <Section id="contact" title="Let's talk" className="text-center">
-          <p className="mx-auto max-w-xl text-lg text-muted-foreground">Based in London, UK. The best way to reach me is on LinkedIn.</p>
-          <div className="mt-8"><a href={LINKEDIN} className={primary}>Connect on LinkedIn</a></div>
-        </Section>
+        <section id="contact" className="scroll-mt-28 bg-foreground text-background">
+          <div className="reveal mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
+            <h2 className="text-5xl md:text-7xl">Let's <em className="italic text-secondary">talk.</em></h2>
+            <p className="mx-auto mt-6 max-w-xl text-lg opacity-80">Based in London, UK. The best way to reach me is on LinkedIn.</p>
+            <div className="mt-10"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a></div>
+          </div>
+        </section>
       </main>
-      <footer className="border-t py-8 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Mona Husemöller</footer>
+      <footer className="bg-foreground py-8 text-center text-xs text-background/60">© {new Date().getFullYear()} Mona Husemöller</footer>
     </div>
   );
 }
