@@ -32,10 +32,10 @@ function PendingPhoto({ label, podcast }: { label: string; podcast?: boolean }) 
 
 export function HostingSpeaking() {
   return (
-    <div className="space-y-8">
-      <article className="grid overflow-hidden rounded-lg border bg-card md:grid-cols-2">
-        <div className="md:min-h-72 md:[&>img]:aspect-auto md:[&>img]:h-full"><img src={mmc.url} alt="Mad Money Club dinner in London" className="aspect-[4/3] w-full object-cover" /></div>
-        <div className="p-6 md:p-8">
+    <div className="space-y-14">
+      <article className="reveal grid gap-8 md:grid-cols-2 md:items-center">
+        <div className="md:min-h-72 md:[&>img]:aspect-auto md:[&>img]:h-full"><img src={mmc.url} alt="Mad Money Club dinner in London" className="aspect-[4/3] w-full rounded-lg object-cover" /></div>
+        <div>
           <p className="mb-3 text-sm font-medium text-primary">Founding host</p>
           <h3 className="text-2xl">Mad Money Club, London</h3>
           <p className="mt-4 leading-relaxed text-muted-foreground">I launched and host the London dinner series of Mad Money Club, where women talk openly about money and build the confidence to make their own financial decisions. Recent dinners include "Becoming a Woman Who Invests" and "The Long Game: Planning Wealth Beyond Work".</p>
@@ -44,9 +44,9 @@ export function HostingSpeaking() {
 
       <div className="grid gap-6 md:grid-cols-3">
         {speaking.map(({ title, audience, text, link, url, photo, position, podcast }) => (
-          <article key={title} className="flex flex-col overflow-hidden rounded-lg border bg-card">
-            {photo ? <img src={photo} alt={`${title} photo`} className={`aspect-[4/3] w-full object-cover ${position ?? ""}`} /> : <PendingPhoto label="Photo to come" podcast={podcast} />}
-            <div className="flex flex-1 flex-col p-6">
+          <article key={title} className="reveal flex flex-col border-t pt-6">
+            {photo ? <img src={photo} alt={`${title} photo`} className={`aspect-[4/3] w-full rounded-lg object-cover ${position ?? ""}`} /> : <PendingPhoto label="Photo to come" podcast={podcast} />}
+            <div className="flex flex-1 flex-col pt-5">
               <h3 className="text-xl">{title}</h3>
               <p className="mt-2 text-sm font-medium text-primary">{audience}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>

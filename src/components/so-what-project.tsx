@@ -16,14 +16,14 @@ const details = [
 export function SoWhatProject() {
   return (
     <Dialog>
-      <article className="relative flex flex-col overflow-hidden rounded-lg border bg-card md:col-span-2 md:flex-row">
+      <article className="reveal relative flex flex-col gap-6 md:col-span-2 md:items-center md:gap-12 md:flex-row">
         <DialogTrigger asChild>
-          <Button variant="ghost" className="group relative h-auto w-full shrink-0 rounded-none bg-secondary px-8 py-8 hover:bg-secondary md:w-1/2" aria-label="Watch So-what demo and details">
+          <Button variant="ghost" className="group relative h-auto w-full shrink-0 rounded-none bg-transparent px-0 py-4 hover:bg-transparent md:w-1/2" aria-label="Watch So-what demo and details">
             <img src={preview.url} alt="So-what briefing asking what news means for your role" className="aspect-[1/2] w-48 rounded-lg border object-contain shadow-soft sm:w-52" />
             <span className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground shadow-soft transition-transform motion-safe:group-hover:-translate-y-1"><Play className="size-4" />Watch demo</span>
           </Button>
         </DialogTrigger>
-        <div className="flex flex-1 flex-col justify-center gap-5 p-6 md:p-10">
+        <div className="flex flex-1 flex-col justify-center gap-5 md:py-6">
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-3xl">So-what</h3>
             <span className="shrink-0 rounded-full bg-live px-3 py-1 text-xs font-medium text-live-foreground">Live (beta)</span>

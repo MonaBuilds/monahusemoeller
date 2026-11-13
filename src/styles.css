@@ -121,3 +121,11 @@
 }
 @utility img-placeholder { background: var(--placeholder); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  &.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { opacity: 1; transform: none; transition: none; }
+}
