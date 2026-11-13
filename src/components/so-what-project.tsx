@@ -5,7 +5,7 @@ import preview from "@/assets/so-what-preview.jpg.asset.json";
 import demo from "@/assets/so-what-briefing-demo-sharing.mp4.asset.json";
 
 const APP_URL = "https://why-it-matters-briefing.lovable.app";
-const overview = "A news briefing that asks about your role first, then tells you why each story matters to you.";
+const overview = "A news briefing that asks about your role first, then tells you why each story matters to you. It writes talking points you can share straight to WhatsApp, Slack, Teams or email.";
 const tags = ["Product design", "AI prompting", "Live data integration"];
 const details = [
   ["The problem", 'News apps tell you what happened, not what it means for your job, so you still have to work out the "so what" yourself before a meeting.'],
