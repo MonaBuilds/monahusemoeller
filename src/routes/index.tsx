@@ -30,7 +30,7 @@ const learning: [string, string[]][] = [
   ["Hackathons", ["🥈 2nd place · AI After 5 × Corgi Cafe", "Lovable hackathon"]],
 ];
 const credentials: [string, string[]][] = [
-  ["Studied at", ["LSE", "Freie Universität Berlin", "HEC Paris", "University of Helsinki"]],
+  ["Studied at", ["London School of Economics (LSE)", "Freie Universität Berlin", "HEC Paris", "University of Helsinki"]],
   ["Scholarships", ["Friedrich-Ebert-Stiftung", "German Academic Exchange Service (DAAD)", "Carlo-Schmid-Programme"]],
   ["Professional certificates", ["Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
 ];
@@ -135,13 +135,20 @@ function Index() {
 
         <Section id="learning" kicker="Craft & inquiry" title={<>Always <Em>learning</Em></>}>
           <p className="reveal -mt-8 mb-14 text-lg text-muted-foreground">By studying, building, reading and listening.</p>
-          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
+          <div className="grid gap-x-16 gap-y-14 md:grid-cols-2">
             {learning.map(([h, items]) => (
-              <div key={h} className="reveal">
-                <h3 className="mb-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-primary">{h}</h3>
-                <ul className="space-y-3 text-sm leading-snug">{items.map((x) => (
-                  <li key={x}>{x.startsWith("🥈") ? <span className="inline-flex rounded-full bg-accent px-3 py-1 font-medium text-accent-foreground">{x}</span> : x}</li>
-                ))}</ul>
+              <div key={h} className="reveal border-t pt-8">
+                <h3 className="mb-6 text-3xl text-primary">{h}</h3>
+                <ul className="space-y-4 text-lg leading-snug">{items.map((x) => {
+                  const win = x.startsWith("🥈");
+                  const [label, rest] = win ? x.replace("🥈 ", "").split(" · ") : [null, x];
+                  return (
+                    <li key={x} className="border-b pb-4 last:border-b-0">
+                      {win && <span className="mb-1 block font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{label}</span>}
+                      <span className={win ? "font-medium" : ""}>{rest}</span>
+                    </li>
+                  );
+                })}</ul>
               </div>
             ))}
           </div>
