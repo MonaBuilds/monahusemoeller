@@ -122,7 +122,7 @@ function Index() {
         <Section id="about" title="About">
           <div className="grid gap-5 md:grid-cols-2">
             {about.map(([h, t], i) => {
-              const I = aboutIcons[i];
+              const I = aboutIcons[i] ?? Users;
               return (
                 <article key={h} className="flex flex-col overflow-hidden rounded-2xl border bg-card">
                   {aboutPhoto[i] && (
