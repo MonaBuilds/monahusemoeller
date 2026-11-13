@@ -4,6 +4,7 @@ import { AiCfoProject } from "@/components/ai-cfo-project";
 import { SoWhatProject } from "@/components/so-what-project";
 import { CareerTimeline } from "@/components/career-timeline";
 import { HostingSpeaking } from "@/components/hosting-speaking";
+import { GraduationCap, Trophy, BookOpen, Mic, Mail, Youtube, Briefcase, Sparkles, Globe, Users, ImageIcon } from "lucide-react";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
 const LINKEDIN = "https://www.linkedin.com/in/monahusemoller";
@@ -42,12 +43,16 @@ const about: [string, string][] = [
 type Item = [string, string?];
 const sharp: [string, Item[]][] = [
   ["Courses & learning", [["Oxford Artificial Intelligence Programme", "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme"]]],
-  ["Hackathons & events", [["Lovable SheBuilds (current)"]]],
+  ["Hackathons & events", [["🥈 2nd place · AI After 5 × Corgi Cafe hackathon"], ["Lovable SheBuilds"], ["Lovable hackathon"]]],
   ["Books", [["Empire of AI"], ["The Coming Wave"], ["The Singularity Is Nearer"], ["Homo Deus"], ["21 Lessons for the 21st Century"]]],
-  ["Podcasts", [["Lenny's Podcast", "https://www.lennyspodcast.com"], ["Hard Fork", "https://www.nytimes.com/column/hard-fork"], ["Big Technology Podcast", "https://www.bigtechnology.com"], ["How I AI", "https://www.youtube.com/@howiaipodcast"]]],
+  ["Podcasts", [["Lenny's Podcast", "https://www.lennyspodcast.com"], ["Hard Fork", "https://www.nytimes.com/column/hard-fork"], ["Big Technology Podcast", "https://www.bigtechnology.com"]]],
   ["Newsletters & blogs", [["Lenny's Newsletter", "https://www.lennysnewsletter.com"], ["Linas's Newsletter", "https://linas.substack.com"], ["The Rundown AI & Tech", "https://www.therundown.ai"], ["TLDR & TLDR AI", "https://tldr.tech"]]],
-  ["YouTube", [["Tina Huang", "https://www.youtube.com/@TinaHuang1"], ["Jeff Su", "https://www.youtube.com/@JeffSu"], ["Silicon Valley Girl", "https://www.youtube.com/@SiliconValleyGirl"], ["The Tiger Sisters", "https://www.youtube.com/@tigersisterspodcast"]]],
+  ["YouTube", [["How I AI", "https://www.youtube.com/@howiaipodcast/videos"], ["Tina Huang", "https://www.youtube.com/@TinaHuang1"], ["Jeff Su", "https://www.youtube.com/@JeffSu"], ["Silicon Valley Girl", "https://www.youtube.com/@SiliconValleyGirl"], ["The Tiger Sisters", "https://www.youtube.com/@tigersisterspodcast"]]],
 ];
+
+const sharpIcons: Record<string, typeof Trophy> = { "Courses & learning": GraduationCap, "Hackathons & events": Trophy, Books: BookOpen, Podcasts: Mic, "Newsletters & blogs": Mail, YouTube: Youtube };
+const aboutIcons = [Briefcase, Sparkles, Globe, Users];
+const aboutPhoto = [true, true, true, false];
 
 const btn = "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const primary = `${btn} bg-primary text-primary-foreground hover:shadow-soft`;
@@ -115,13 +120,24 @@ function Index() {
         </Section>
 
         <Section id="about" title="About">
-          <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {about.map(([h, t]) => (
-              <div key={h}>
-                <h3 className="mb-3 text-xl text-primary">{h}</h3>
-                <p className="text-lg leading-relaxed">{t}</p>
-              </div>
-            ))}
+          <div className="grid gap-5 md:grid-cols-2">
+            {about.map(([h, t], i) => {
+              const I = aboutIcons[i];
+              return (
+                <article key={h} className="flex flex-col overflow-hidden rounded-2xl border bg-card">
+                  {aboutPhoto[i] && (
+                    <div className="flex aspect-[16/9] flex-col items-center justify-center gap-2 bg-secondary text-sm text-muted-foreground">
+                      <ImageIcon className="h-6 w-6" aria-hidden />
+                      Photo to come
+                    </div>
+                  )}
+                  <div className="p-6 md:p-7">
+                    <h3 className="mb-3 flex items-center gap-2 text-xl text-primary"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary"><I className="h-4 w-4" aria-hidden /></span>{h}</h3>
+                    <p className="leading-relaxed">{t}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </Section>
 
@@ -133,10 +149,10 @@ function Index() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {sharp.map(([h, items]) => (
               <div key={h} className="rounded-2xl border bg-card p-6">
-                <h3 className="mb-3 text-lg text-primary">{h}</h3>
+                <h3 className="mb-3 flex items-center gap-2 text-lg text-primary">{(() => { const I = sharpIcons[h]; return I ? <span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary"><I className="h-4 w-4" aria-hidden /></span> : null; })()}{h}</h3>
                 <ul className="space-y-2 text-sm">{items.map(([x, url]) => (
-                  <li key={x} className={x.startsWith("Sample") ? "italic text-muted-foreground" : ""}>
-                    {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-primary hover:underline">{x} ↗</a> : x}
+                  <li key={x}>
+                    {x.startsWith("🥈") ? <span className="inline-flex rounded-full bg-accent px-3 py-1 font-medium text-accent-foreground">{x}</span> : url ? <a href={url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-primary hover:underline">{x} ↗</a> : x}
                   </li>
                 ))}</ul>
               </div>
