@@ -125,7 +125,7 @@ function Index() {
           </div>
         </Section>
 
-        <Section id="career" title="Career" className="pt-0 md:pt-0">
+        <Section id="career" title="My squiggly career" className="pt-0 md:pt-0">
           <CareerTimeline />
         </Section>
 

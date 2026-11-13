@@ -10,8 +10,20 @@ const items: [string, string, string][] = [
   ["Policy Research, Friedrich-Ebert-Stiftung", "2008–2010", "Policy work for the foundation in Berlin, Johannesburg and London."],
 ];
 
+const journey = ["Policy & human rights", "Commercial scale-up", "Strategy consulting", "Corporate strategy", "Customer propositions", "AI builder"];
+
 export function CareerTimeline() {
   return (
+    <div>
+      <p className="mb-5 max-w-2xl text-muted-foreground">From refugee protection in Bangkok to customer propositions and AI in banking.</p>
+      <ol aria-label="Career journey at a glance" className="mb-10 flex flex-wrap items-center gap-x-2 gap-y-3">
+        {journey.map((step, i) => (
+          <li key={step} className="flex items-center gap-2">
+            <span className="rounded-full bg-secondary px-3.5 py-1.5 text-sm font-medium text-secondary-foreground">{step}</span>
+            {i < journey.length - 1 && <span className="text-primary" aria-hidden="true">→</span>}
+          </li>
+        ))}
+      </ol>
     <ol className="space-y-8 border-l border-primary/30 pl-6">
       {items.map(([role, dates, text]) => (
         <li key={role} className="relative">
@@ -24,5 +36,6 @@ export function CareerTimeline() {
         </li>
       ))}
     </ol>
+    </div>
   );
 }
