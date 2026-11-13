@@ -5,7 +5,6 @@ import { SoWhatProject } from "@/components/so-what-project";
 import { CareerTimeline } from "@/components/career-timeline";
 import { HostingSpeaking } from "@/components/hosting-speaking";
 import { useEffect } from "react";
-import { ImageIcon } from "lucide-react";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
 const LINKEDIN = "https://www.linkedin.com/in/monahusemoller";
@@ -24,13 +23,16 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const nav = [["builds", "Work"], ["hosting", "Hosting"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["contact", "Contact"]];
+const nav = [["builds", "Work"], ["hosting", "Hosting"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["credentials", "Credentials"], ["contact", "Contact"]];
 
 const learning: [string, string[]][] = [
-  ["Courses and programmes", ["Oxford AI Programme (University of Oxford)", "Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
-  ["Hackathons", ["🥈 2nd place · AI After 5 × Corgi Cafe", "Lovable SheBuilds (Nov 2026)", "Lovable hackathon"]],
-  ["Scholarships", ["Friedrich-Ebert-Stiftung", "German Academic Exchange Service (DAAD)", "Carlo-Schmid-Programme"]],
+  ["Courses and programmes", ["Oxford AI Programme (University of Oxford)", "Lovable SheBuilds (AI build programme)"]],
+  ["Hackathons", ["🥈 2nd place · AI After 5 × Corgi Cafe", "Lovable hackathon"]],
+];
+const credentials: [string, string[]][] = [
   ["Studied at", ["LSE", "Freie Universität Berlin", "HEC Paris", "University of Helsinki"]],
+  ["Scholarships", ["Friedrich-Ebert-Stiftung", "German Academic Exchange Service (DAAD)", "Carlo-Schmid-Programme"]],
+  ["Professional certificates", ["Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
 ];
 const chips: [string, string[]][] = [
   ["Languages", ["German (native)", "English", "French", "Italian (working)", "Spanish (working)"]],
@@ -118,15 +120,10 @@ function Index() {
 
         <Section id="about" kicker="Background" title={<>A little <Em>more about me</Em></>}>
           <div className="grid gap-x-16 gap-y-14 md:grid-cols-2">
-            {about.map(([h, t], i) => (
+            {about.map(([h, t]) => (
               <article key={h} className="reveal">
                 <h3 className="mb-4 text-2xl text-primary">{h}</h3>
                 <p className="leading-relaxed">{t}</p>
-                {i === 2 && (
-                  <div className="mt-6 flex aspect-[16/9] flex-col items-center justify-center gap-2 rounded-lg bg-secondary text-sm text-muted-foreground">
-                    <ImageIcon className="h-6 w-6" aria-hidden />Travel photo to come
-                  </div>
-                )}
               </article>
             ))}
           </div>
@@ -138,7 +135,7 @@ function Index() {
 
         <Section id="learning" kicker="Craft & inquiry" title={<>Always <Em>learning</Em></>}>
           <p className="reveal -mt-8 mb-14 text-lg text-muted-foreground">By studying, building, reading and listening.</p>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
+          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
             {learning.map(([h, items]) => (
               <div key={h} className="reveal">
                 <h3 className="mb-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-primary">{h}</h3>
@@ -166,6 +163,17 @@ function Index() {
               <div key={h}>
                 <h3 className="mb-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-primary">{h}</h3>
                 <ul className="flex flex-wrap gap-2">{items.map((x) => <li key={x} className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground">{x}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="credentials" kicker="Education" title={<>Where I <Em>studied</Em></>}>
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-3">
+            {credentials.map(([h, items]) => (
+              <div key={h} className="reveal border-t pt-6">
+                <h3 className="mb-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-primary">{h}</h3>
+                <ul className="space-y-3 text-sm leading-snug">{items.map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
             ))}
           </div>
