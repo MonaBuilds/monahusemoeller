@@ -102,13 +102,13 @@ function Index() {
           <div className="reveal">
             <p className="mb-8 text-xs uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">Customer proposition and growth · Financial services · London</p>
             <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-8xl">Mona<br />Husemöller</h1>
-            <p className="mt-8 max-w-xl font-serif text-2xl leading-snug md:text-3xl">Customer-led products and growth. Curious learner. <Em>Builder with AI.</Em></p>
+            <p className="mt-8 max-w-xl font-serif text-2xl leading-snug md:text-3xl">I build customer-led propositions in banking, and my own products <Em>with AI.</Em></p>
             <div className="mt-10"><a href={LINKEDIN} className={primary}>Connect on LinkedIn</a></div>
           </div>
           <img src={portrait.url} alt="Portrait of Mona Husemöller" fetchPriority="high" className="reveal aspect-[3/4] w-56 shrink-0 rounded-lg object-cover shadow-soft sm:w-64 md:w-80" />
         </section>
 
-        <Section id="builds" kicker="Selected work" title={<>Projects from idea to <Em>working product</Em></>}>
+        <Section id="builds" kicker="What I’ve built with AI" title={<>Projects from idea to <Em>working product</Em></>}>
           <div className="grid gap-20 md:gap-28">
             <DaymarkProject />
             <AiCfoProject />
