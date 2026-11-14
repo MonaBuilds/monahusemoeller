@@ -9,3 +9,4 @@
 - [x] Add Hosting & speaking between About and Staying sharp, with a top navigation link.
 - [x] Verify the hosting and speaking layout and navigation on desktop and mobile.
 - [ ] Add hosting and event photos, captions, and three destination links — waiting for the owner's uploads and URLs.- [x] Add Corgi Home hackathon card with demo video, matching other build cards.
+- [x] Format/builder kickers on project cards
