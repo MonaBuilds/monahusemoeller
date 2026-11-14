@@ -23,6 +23,7 @@ export function CorgiHomeProject() {
           </Button>
         </DialogTrigger>
         <div className="flex flex-1 flex-col justify-center gap-5 md:py-6">
+          <p className="-mb-3 font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Mobile app · Built with Bilt</p>
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-3xl">Corgi Home</h3>
             <span className="shrink-0 rounded-full bg-live px-3 py-1 text-xs font-medium text-live-foreground">Hackathon · Nov 2026</span>
