@@ -133,7 +133,7 @@ function Index() {
           </div>
         </Section>
 
-        <Section id="career" kicker="The journey" title={<>From refugee protection <Em>to customer strategy</Em></>}>
+        <Section id="career" kicker="My squiggly career" title={<>From international relations <Em>to customer strategy</Em></>}>
           <CareerTimeline />
         </Section>
 
