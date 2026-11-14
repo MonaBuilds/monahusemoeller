@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DaymarkProject } from "@/components/daymark-project";
 import { AiCfoProject } from "@/components/ai-cfo-project";
 import { SoWhatProject } from "@/components/so-what-project";
+import { CorgiHomeProject } from "@/components/corgi-home-project";
 import { CareerTimeline } from "@/components/career-timeline";
 import { HostingSpeaking } from "@/components/hosting-speaking";
 import { useEffect } from "react";
@@ -110,6 +111,7 @@ function Index() {
             <DaymarkProject />
             <AiCfoProject />
             <SoWhatProject />
+            <CorgiHomeProject />
           </div>
           <p className="reveal mt-20 border-t pt-6 text-sm text-muted-foreground"><span className="mr-3 font-serif text-lg text-foreground">In the workshop</span>Group holiday planner · Next up</p>
         </Section>
