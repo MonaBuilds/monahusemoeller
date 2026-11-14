@@ -15,10 +15,9 @@ const journey = ["Policy & human rights", "Commercial scale\u2011up", "Strategy 
 export function CareerTimeline() {
   return (
     <div>
-      <p className="mb-5 max-w-2xl text-muted-foreground">From refugee protection in Bangkok to customer propositions and AI in banking.</p>
-      <div className="mb-12">
-        {/* Desktop: horizontal wave */}
-        <div className="relative hidden h-44 md:block">
+      <div className="mb-12 -mx-4 overflow-x-auto px-4 pb-2">
+        {/* Horizontal wave, scrolls sideways on small screens */}
+        <div className="relative h-44 min-w-[640px]">
           <svg className="absolute inset-0 h-full w-full text-primary" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 50 C25 50 25 30 50 30 C100 30 100 70 150 70 C200 70 200 30 250 30 C300 30 300 70 350 70 C400 70 400 30 450 30 C500 30 500 70 550 70 C575 70 575 50 600 50" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.6" />
           </svg>
@@ -30,23 +29,6 @@ export function CareerTimeline() {
                 <li key={step} className="relative">
                   <span className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary ${last ? "size-4 bg-primary ring-4 ring-primary/20" : "size-3 bg-background"}`} style={{ top: up ? "30%" : "70%" }} aria-hidden="true" />
                   <span className={`absolute left-1/2 w-32 -translate-x-1/2 text-center text-sm font-medium leading-snug ${last ? "text-primary" : "text-foreground"}`} style={up ? { bottom: "calc(70% + 0.75rem)" } : { top: "calc(70% + 0.75rem)" }}>{step}</span>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-        {/* Mobile: vertical wave */}
-        <div className="relative md:hidden">
-          <svg className="absolute left-0 top-0 h-full w-10 text-primary" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M12 0 C12 25 12 50 12 50 C12 100 28 100 28 150 C28 200 12 200 12 250 C12 300 28 300 28 350 C28 400 12 400 12 450 C12 500 28 500 28 550 C28 575 28 600 28 600" fill="none" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" opacity="0.6" />
-          </svg>
-          <ol aria-label="Career journey at a glance" className="relative">
-            {journey.map((step, i) => {
-              const last = i === journey.length - 1;
-              return (
-                <li key={step} className="relative flex h-14 items-center pl-14">
-                  <span className={`absolute -translate-x-1/2 rounded-full border-2 border-primary ${last ? "size-4 bg-primary ring-4 ring-primary/20" : "size-3 bg-background"}`} style={{ left: i % 2 === 0 ? "12px" : "28px" }} aria-hidden="true" />
-                  <span className={`text-sm font-medium ${last ? "text-primary" : "text-foreground"}`}>{step}</span>
                 </li>
               );
             })}
