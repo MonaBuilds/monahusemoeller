@@ -79,7 +79,9 @@ function useReveal() {
     if (!("IntersectionObserver" in window)) return els.forEach((e) => e.classList.add("is-visible"));
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    const mo = new MutationObserver(() => document.querySelectorAll(".reveal:not(.is-visible)").forEach((e) => io.observe(e)));
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
   }, []);
 }
 

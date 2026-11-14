@@ -39,11 +39,13 @@ export function CorgiHomeProject() {
           <DialogTitle className="text-3xl font-normal tracking-normal">Corgi Home</DialogTitle>
           <DialogDescription className="mt-3 max-w-xl text-base leading-relaxed">Built at the Coffee &amp; Build mobile app hackathon. {overview}</DialogDescription>
         </div>
-        <div className="space-y-8">
-          <video controls playsInline preload="metadata" poster={preview.url} className="mx-auto max-h-[70dvh] rounded-md bg-secondary" aria-label="Corgi Home demo">
-            <source src={demo.url} type="video/mp4" />
-            Your browser does not support video playback. <a href={demo.url}>Download the demo</a>.
-          </video>
+        <div className="grid items-start gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="flex justify-center bg-secondary p-4">
+            <video controls playsInline preload="metadata" poster={preview.url} className="aspect-[652/1358] w-full max-w-64 rounded-md" aria-label="Corgi Home demo">
+              <source src={demo.url} type="video/mp4" />
+              Your browser does not support video playback. <a href={demo.url}>Download the demo</a>.
+            </video>
+          </div>
           <div className="space-y-6 py-1">
             {details.map(([heading, text]) => <div key={heading}><h3 className="mb-2 text-xl">{heading}</h3><p className="text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}
           </div>
