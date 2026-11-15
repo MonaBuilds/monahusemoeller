@@ -98,7 +98,7 @@ function Index() {
         </nav>
       </header>
       <main id="top">
-        <section className="mx-auto flex max-w-5xl flex-col-reverse gap-12 px-6 pb-24 pt-16 md:flex-row md:items-end md:justify-between md:pt-28">
+        <section className="mx-auto flex max-w-5xl flex-col gap-12 px-6 pb-24 pt-16 md:flex-row md:items-end md:justify-between md:pt-28">
           <div className="reveal min-w-0 flex-1">
             <p className="mb-8 text-xs uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">Customer proposition and growth · Financial services</p>
             <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-6xl lg:text-8xl">Mona<br />Husemöller</h1>
