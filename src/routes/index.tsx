@@ -27,17 +27,16 @@ export const Route = createFileRoute("/")({
 const nav = [["builds", "Work"], ["hosting", "Hosting"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["credentials", "Credentials"], ["contact", "Contact"]];
 
 const learning: [string, string[]][] = [
-  ["Courses and programmes", ["Oxford AI Programme (University of Oxford)", "Lovable SheBuilds (AI build programme)"]],
+  ["Courses and programmes", ["Oxford AI Programme (University of Oxford)", "Lovable SheBuilds (AI build programme)", "Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
   ["Hackathons", ["🥈 2nd place · AI After 5 × Corgi Cafe", "Lovable hackathon"]],
 ];
 const credentials: [string, string[]][] = [
   ["Studied at", ["London School of Economics (LSE)", "Freie Universität Berlin", "HEC Paris", "University of Helsinki"]],
   ["Scholarships", ["Friedrich-Ebert-Stiftung", "German Academic Exchange Service (DAAD)", "Carlo-Schmid-Programme"]],
-  ["Professional certificates", ["Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
 ];
 const chips: [string, string[]][] = [
-  ["Languages", ["German (native)", "English", "French", "Italian (working)", "Spanish (working)"]],
-  ["Community", ["Co-chair, social mobility network", "Leadership team, gender network", "AI After 5", "Women Defining AI"]],
+  ["Languages", ["German (native)", "English (fluent)", "French (advanced)", "Italian (working)", "Spanish (working)"]],
+  ["Community", ["AI After 5", "Women Defining AI", "Co-chair, social mobility network", "Leadership team, gender network"]],
 ];
 
 const about: [string, string][] = [
@@ -180,7 +179,7 @@ function Index() {
         </Section>
 
         <Section id="credentials" kicker="Education" title={<>Where I <Em>studied</Em></>}>
-          <div className="grid gap-x-8 gap-y-12 md:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
             {credentials.map(([h, items]) => (
               <div key={h} className="reveal border-t pt-6">
                 <h3 className="mb-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-primary">{h}</h3>
