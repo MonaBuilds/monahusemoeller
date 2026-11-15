@@ -99,7 +99,7 @@ function Index() {
       <main id="top">
         <section className="mx-auto flex max-w-5xl flex-col-reverse gap-12 px-6 pb-24 pt-16 md:flex-row md:items-end md:justify-between md:pt-28">
           <div className="reveal">
-            <p className="mb-8 text-xs uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">Customer proposition and growth · Financial services · London</p>
+            <p className="mb-8 text-xs uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">Customer proposition and growth · Financial services</p>
             <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-8xl">Mona<br />Husemöller</h1>
             <p className="mt-8 max-w-xl font-serif text-2xl leading-snug md:text-3xl">I build customer-led propositions in banking, and my own products <Em>with AI.</Em></p>
             <div className="mt-10"><a href={LINKEDIN} className={primary}>Connect on LinkedIn</a></div>
