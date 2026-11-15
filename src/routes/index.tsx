@@ -5,6 +5,7 @@ import { SoWhatProject } from "@/components/so-what-project";
 import { CorgiHomeProject } from "@/components/corgi-home-project";
 import { CareerTimeline } from "@/components/career-timeline";
 import { HostingSpeaking } from "@/components/hosting-speaking";
+import { WhatIBring } from "@/components/what-i-bring";
 import { useEffect } from "react";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const nav = [["builds", "Work"], ["hosting", "Hosting & speaking"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["credentials", "Credentials"], ["contact", "Contact"]];
+const nav = [["bring", "What I bring"], ["builds", "Work"], ["hosting", "Hosting & speaking"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["credentials", "Credentials"], ["contact", "Contact"]];
 
 const learning: [string, string[]][] = [
   ["Courses and programmes", ["Oxford AI Programme (University of Oxford)", "Lovable SheBuilds (AI build programme)", "Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
@@ -40,7 +41,7 @@ const chips: [string, string[]][] = [
 ];
 
 const about: [string, string][] = [
-  ["Customer proposition leader", "I work in financial services, shaping customer propositions and the digital journeys around them: what customers get, why they choose it and how it feels to use. I have led this for small business owners and now for people building wealth, working with product, design, technology and risk teams to take ideas from business case to launch."],
+  ["Customer proposition leader", "I work in financial services, shaping customer propositions and the digital journeys around them: what customers get, why they choose it and how it feels to use. I have led this for small business owners and now for people building wealth, working with product, design, technology and risk teams to take ideas from business case to launch. I lead a cross-functional team and work with executive leadership to set priorities and secure investment."],
   ["Builder with AI", "I pick a pain point I run into myself, write the spec and build a working version. I've built a life operating system, and I'm building a personal CFO dashboard and a news briefing that explains why each story matters to you, with a group holiday planner next. It suits my curiosity and my habit of fixing what annoys me."],
   ["Citizen of the world and adventurer", "I started in research and policy at the UN Refugee Agency and the Friedrich-Ebert-Stiftung, then moved through a start-up, retail and management consulting across Europe, Africa and Asia before landing in financial services. Outside work I keep exploring: I hike, cycle and ride horses through new countries."],
   ["Community builder", "I host a London dinner series bringing financial education to women and nurture the community around it. I also co-chair a social mobility network and sit on the leadership team of a gender network, so that women and people from less advantaged backgrounds get the same opportunities."],
@@ -89,7 +90,7 @@ function Index() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
-        <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-4 text-sm lg:flex-row lg:items-center lg:justify-between">
+        <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-4 text-sm">
           <a href="#top" className="shrink-0 font-serif text-lg">Mona Husemöller</a>
           <div className="flex gap-6 overflow-x-auto whitespace-nowrap text-muted-foreground">
             {nav.map(([s, label]) => <a key={s} href={`#${s}`} className="hover:text-primary">{label}</a>)}
@@ -98,26 +99,31 @@ function Index() {
       </header>
       <main id="top">
         <section className="mx-auto flex max-w-5xl flex-col-reverse gap-12 px-6 pb-24 pt-16 md:flex-row md:items-end md:justify-between md:pt-28">
-          <div className="reveal">
+          <div className="reveal min-w-0 flex-1">
             <p className="mb-8 text-xs uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">Customer proposition and growth · Financial services</p>
-            <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-8xl">Mona<br />Husemöller</h1>
-            <p className="mt-8 max-w-xl font-serif text-2xl leading-snug md:text-3xl">I build customer-led propositions in banking, and my own products <Em>with AI.</Em></p>
+            <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-6xl lg:text-8xl">Mona<br />Husemöller</h1>
+            <p className="mt-8 max-w-xl font-serif text-2xl leading-snug md:text-3xl">I lead teams that turn growth goals into customer-led propositions in financial services, and I build my own products <Em>with AI.</Em></p>
             <div className="mt-10"><a href={LINKEDIN} className={primary}>Connect on LinkedIn</a></div>
           </div>
-          <img src={portrait.url} alt="Portrait of Mona Husemöller" fetchPriority="high" className="reveal aspect-[3/4] w-56 shrink-0 rounded-lg object-cover shadow-soft sm:w-64 md:w-80" />
+          <img src={portrait.url} alt="Portrait of Mona Husemöller" fetchPriority="high" className="reveal aspect-[3/4] w-56 shrink-0 rounded-lg object-cover shadow-soft sm:w-64 lg:w-80" />
         </section>
+
+        <Section id="bring" kicker="What I bring" title={<>Commercial leadership, <Em>proven at scale</Em></>}>
+          <WhatIBring />
+        </Section>
 
         <Section id="builds" kicker="What I’ve built with AI" title={<>Projects from idea to <Em>working product</Em></>}>
           <div className="grid gap-20 md:gap-28">
-            <DaymarkProject />
-            <AiCfoProject />
             <SoWhatProject />
+            <AiCfoProject />
+            <DaymarkProject />
             <CorgiHomeProject />
           </div>
           <p className="reveal mt-20 border-t pt-6 text-sm text-muted-foreground"><span className="mr-3 font-serif text-lg text-foreground">In the workshop</span>Group holiday planner · Next up</p>
         </Section>
 
         <Section id="hosting" kicker="Hosting & speaking" title={<>Rooms I <Em>bring together</Em></>}>
+          <p className="reveal -mt-8 mb-12 text-lg leading-relaxed">I'm regularly asked to speak alongside senior executives on leadership, social mobility and financial education.</p>
           <HostingSpeaking />
         </Section>
 

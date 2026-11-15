@@ -8,5 +8,7 @@
 - [x] Update Staying sharp, build labels, About, page title, and remove the CV button; verify the page.
 - [x] Add Hosting & speaking between About and Staying sharp, with a top navigation link.
 - [x] Verify the hosting and speaking layout and navigation on desktop and mobile.
-- [ ] Add hosting and event photos, captions, and three destination links — waiting for the owner's uploads and URLs.- [x] Add Corgi Home hackathon card with demo video, matching other build cards.
+- [x] Add hosting and event photos and supplied speaking links; omit the MMC link as requested.
+- [x] Add Corgi Home hackathon card with demo video, matching other build cards.
 - [x] Format/builder kickers on project cards
+- [x] Add leadership strengths and key results, update hero/About/speaking text, reorder projects, and verify desktop, tablet and mobile.
