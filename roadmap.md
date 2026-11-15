@@ -11,4 +11,4 @@
 - [x] Add hosting and event photos and supplied speaking links; omit the MMC link as requested.
 - [x] Add Corgi Home hackathon card with demo video, matching other build cards.
 - [x] Format/builder kickers on project cards
-- [ ] Add leadership strengths and key results, update hero/About/speaking text, reorder projects, and verify desktop and mobile.
+- [x] Add leadership strengths and key results, update hero/About/speaking text, reorder projects, and verify desktop, tablet and mobile.
