@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const nav = [["builds", "Work"], ["hosting", "Hosting"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["credentials", "Credentials"], ["contact", "Contact"]];
+const nav = [["builds", "Work"], ["hosting", "Hosting & speaking"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["credentials", "Credentials"], ["contact", "Contact"]];
 
 const learning: [string, string[]][] = [
   ["Courses and programmes", ["Oxford AI Programme (University of Oxford)", "Lovable SheBuilds (AI build programme)", "Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
@@ -117,7 +117,7 @@ function Index() {
           <p className="reveal mt-20 border-t pt-6 text-sm text-muted-foreground"><span className="mr-3 font-serif text-lg text-foreground">In the workshop</span>Group holiday planner · Next up</p>
         </Section>
 
-        <Section id="hosting" kicker="Community & speaking" title={<>Rooms I <Em>bring together</Em></>}>
+        <Section id="hosting" kicker="Hosting & speaking" title={<>Rooms I <Em>bring together</Em></>}>
           <HostingSpeaking />
         </Section>
 
