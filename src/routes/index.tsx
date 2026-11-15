@@ -102,7 +102,7 @@ function Index() {
             <p className="mb-8 text-xs uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">Customer proposition and growth · Financial services · London</p>
             <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-8xl">Mona<br />Husemöller</h1>
             <p className="mt-8 max-w-xl font-serif text-2xl leading-snug md:text-3xl">I build customer-led propositions in banking, and my own products <Em>with AI.</Em></p>
-            <div className="mt-10"><a href={LINKEDIN} className={primary}>Connect on LinkedIn</a></div>
+            <div className="mt-10 flex flex-wrap justify-center gap-4"><a href={LINKEDIN} className={primary}>Connect on LinkedIn</a><a href="mailto:husemollermona@gmail.com" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>husemollermona@gmail.com</a></div>
           </div>
           <img src={portrait.url} alt="Portrait of Mona Husemöller" fetchPriority="high" className="reveal aspect-[3/4] w-56 shrink-0 rounded-lg object-cover shadow-soft sm:w-64 md:w-80" />
         </section>
@@ -192,8 +192,8 @@ function Index() {
         <section id="contact" className="scroll-mt-28 bg-foreground text-background">
           <div className="reveal mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
             <h2 className="text-5xl md:text-7xl">Let's <em className="italic text-secondary">talk.</em></h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg opacity-80">Based in London, UK. The best way to reach me is on LinkedIn.</p>
-            <div className="mt-10"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a></div>
+            <p className="mx-auto mt-6 max-w-xl text-lg opacity-80">Based in London, UK. Reach me on LinkedIn or by email.</p>
+            <div className="mt-10 flex flex-wrap justify-center gap-4"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a><a href="mailto:husemollermona@gmail.com" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>husemollermona@gmail.com</a></div>
           </div>
         </section>
       </main>
