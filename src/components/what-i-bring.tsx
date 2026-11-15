@@ -22,8 +22,8 @@ export function WhatIBring() {
             <dd className="mt-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">SME market share</dd>
           </div>
           <div className="min-w-0">
-            <dt className="font-serif leading-tight text-primary"><span className="block text-2xl sm:text-4xl lg:text-5xl">250</span><span className="mt-1 block text-sm sm:text-lg">new accounts/month</span></dt>
-            <dd className="mt-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">new partner channel in 90 days</dd>
+            <dt className="font-serif text-2xl leading-tight text-primary sm:text-4xl lg:text-5xl">250/mo</dt>
+            <dd className="mt-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">new accounts in 90 days from a new partner channel</dd>
           </div>
         </dl>
       </div>

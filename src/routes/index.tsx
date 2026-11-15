@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const nav = [["bring", "What I bring"], ["builds", "Work"], ["hosting", "Hosting & speaking"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["credentials", "Credentials"], ["contact", "Contact"]];
+const nav = [["bring", "What I bring"], ["builds", "Work"], ["hosting", "Hosting"], ["about", "About"], ["career", "Career"], ["learning", "Learning"], ["contact", "Contact"]];
 
 const learning: [string, string[]][] = [
   ["Courses and programmes", ["Oxford AI Programme (University of Oxford)", "Lovable SheBuilds (AI build programme)", "Climate change transformation (University of Edinburgh)", "Human-centred design (LUMA Institute)"]],
@@ -90,7 +90,7 @@ function Index() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
-        <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-4 text-sm">
+        <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-4 text-sm md:flex-row md:items-center md:justify-between md:gap-8">
           <a href="#top" className="shrink-0 font-serif text-lg">Mona Husemöller</a>
           <div className="flex gap-6 overflow-x-auto whitespace-nowrap text-muted-foreground">
             {nav.map(([s, label]) => <a key={s} href={`#${s}`} className="hover:text-primary">{label}</a>)}
