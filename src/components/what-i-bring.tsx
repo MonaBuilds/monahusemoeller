@@ -28,11 +28,10 @@ export function WhatIBring() {
         </dl>
       </div>
       <div className="border-y divide-y">
-        {strengths.map(({ title, text }, index) => (
-          <article key={title} className="reveal grid min-w-0 grid-cols-[1.5rem_1fr] gap-x-3 gap-y-2 py-5 sm:grid-cols-[2rem_13rem_1fr] sm:gap-x-5 sm:py-6">
-            <span className="pt-1 text-xs tabular-nums text-muted-foreground" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        {strengths.map(({ title, text }) => (
+          <article key={title} className="reveal grid min-w-0 gap-y-2 py-5 sm:grid-cols-[13rem_1fr] sm:gap-x-5 sm:py-6">
             <h3 className="font-sans text-base font-semibold leading-snug text-primary">{title}</h3>
-            <p className="col-start-2 text-sm leading-relaxed text-muted-foreground sm:col-start-3">{text}</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">{text}</p>
           </article>
         ))}
       </div>

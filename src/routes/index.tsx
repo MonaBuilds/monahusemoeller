@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DaymarkProject } from "@/components/daymark-project";
 import { AiCfoProject } from "@/components/ai-cfo-project";
 import { SoWhatProject } from "@/components/so-what-project";
+import { GroupTripsProject } from "@/components/group-trips-project";
 import { CorgiHomeProject } from "@/components/corgi-home-project";
 import { CareerTimeline } from "@/components/career-timeline";
 import { HostingSpeaking } from "@/components/hosting-speaking";
@@ -42,7 +43,7 @@ const chips: [string, string[]][] = [
 
 const about: [string, string][] = [
   ["Customer proposition leader", "I work in financial services, shaping customer propositions and the digital journeys around them: what customers get, why they choose it and how it feels to use. I have led this for small business owners and now for people building wealth, working with product, design, technology and risk teams to take ideas from business case to launch. I lead a cross-functional team and work with executive leadership to set priorities and secure investment."],
-  ["Builder with AI", "I pick a pain point I run into myself, write the spec and build a working version. I've built a news briefing, a personal CFO dashboard, a life operating system and a community app, with a group holiday planner next. It suits my curiosity and my habit of fixing what annoys me."],
+  ["Builder with AI", "I pick a pain point I run into myself, write the spec and build a working version. I've built a life operating system, a personal CFO dashboard, a news briefing that explains why each story matters to you and a group trip planner. It suits my curiosity and my habit of fixing what annoys me."],
   ["Citizen of the world and adventurer", "I started in research and policy at the UN Refugee Agency and the Friedrich-Ebert-Stiftung, then moved through a start-up, retail and management consulting across Europe, Africa and Asia before landing in financial services. Outside work I keep exploring: I hike, cycle and ride horses through new countries."],
   ["Community builder", "I host a London dinner series bringing financial education to women and nurture the community around it. I also co-chair a social mobility network and sit on the leadership team of a gender network, so that women and people from less advantaged backgrounds get the same opportunities."],
 ];
@@ -116,10 +117,15 @@ function Index() {
           <div className="grid gap-20 md:gap-28">
             <SoWhatProject />
             <AiCfoProject />
-            <DaymarkProject />
-            <CorgiHomeProject />
+            <GroupTripsProject />
           </div>
-          <p className="reveal mt-20 border-t pt-6 text-sm text-muted-foreground"><span className="mr-3 font-serif text-lg text-foreground">In the workshop</span>Group holiday planner · Next up</p>
+          <div className="mt-20 border-t pt-10">
+            <h3 className="reveal mb-6 text-2xl">More builds</h3>
+            <div className="grid gap-6 md:grid-cols-2">
+              <DaymarkProject />
+              <CorgiHomeProject />
+            </div>
+          </div>
         </Section>
 
         <Section id="hosting" kicker="Hosting & speaking" title={<>Rooms I <Em>bring together</Em></>}>

@@ -6,29 +6,27 @@ import preview from "@/assets/daymark-preview.jpg.asset.json";
 
 const DAYMARK_URL = "https://getdaymark.lovable.app";
 const overview = "A calm life operating system that pulls together my calendar, daily to-dos and actionable emails. It connects to my AI assistant, which can help plan and manage my day with my approval.";
+const summary = "A calm life operating system for my calendar, to-dos and emails, with an AI assistant.";
 const tags = ["Product design", "AI-assisted build", "Agent integration"];
 
 export function DaymarkProject() {
   return (
     <Dialog>
-      <article className="reveal relative flex flex-col gap-6 md:col-span-2 md:items-center md:gap-12 md:flex-row">
+      <article className="reveal flex gap-5 rounded-lg border bg-card p-5">
         <DialogTrigger asChild>
-          <Button variant="ghost" className="group relative h-auto w-full shrink-0 rounded-none bg-transparent px-0 py-4 hover:bg-transparent md:w-1/2" aria-label="Watch Daymark demo and details">
-            <img src={preview.url} alt="Daymark showing today's tasks, calendar appointments and the week ahead" className="aspect-[9/16] w-48 rounded-lg border object-contain shadow-soft sm:w-52" />
-            <span className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground shadow-soft transition-transform motion-safe:group-hover:-translate-y-1"><Play className="size-4" />Watch demo</span>
-          </Button>
+          <button type="button" className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Watch Daymark demo and details">
+            <img src={preview.url} alt="Daymark showing today's tasks and calendar" loading="lazy" className="aspect-[9/16] w-20 rounded-md border object-contain shadow-soft sm:w-24" />
+          </button>
         </DialogTrigger>
-        <div className="flex flex-1 flex-col justify-center gap-5 md:py-6">
-          <p className="-mb-3 font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Web app · Built with Lovable</p>
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-3xl">Daymark</h3>
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-2xl">Daymark</h3>
             <span className="rounded-full bg-live px-3 py-1 text-xs font-medium text-live-foreground">Live</span>
           </div>
-          <p className="text-lg leading-relaxed">{overview}</p>
-          <div className="flex flex-wrap gap-2">{tags.map(tag => <span key={tag} className="rounded-full border px-3 py-1 text-xs text-muted-foreground">{tag}</span>)}</div>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <DialogTrigger asChild><Button className="h-auto whitespace-normal py-3"><Play />View details</Button></DialogTrigger>
-            <Button asChild variant="link" className="px-0"><a href={DAYMARK_URL} target="_blank" rel="noopener noreferrer">Open Daymark<ArrowUpRight /></a></Button>
+          <p className="text-sm leading-relaxed text-muted-foreground">{summary}</p>
+          <div className="mt-auto flex flex-wrap items-center gap-3">
+            <DialogTrigger asChild><Button size="sm"><Play />View details</Button></DialogTrigger>
+            <Button asChild variant="link" size="sm" className="px-0"><a href={DAYMARK_URL} target="_blank" rel="noopener noreferrer">Open Daymark<ArrowUpRight /></a></Button>
           </div>
         </div>
       </article>

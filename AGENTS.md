@@ -33,3 +33,4 @@ use the editor.
 - Keep the So-what overview and accessible detail dialog in a dedicated project component so its media can change independently of the portfolio page.
 - Keep hosting and speaking content in a dedicated component with explicit pending media and link states so owner-supplied material can be added without changing the page layout.
 - Keep leadership strengths and commercial results in a dedicated presentation component so they remain independent of project demos and page navigation.
+- Keep the Group Trips overview and detail dialog in a dedicated project component so its media and link can change independently.
