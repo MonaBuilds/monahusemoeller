@@ -99,13 +99,13 @@ function Index() {
       </header>
       <main id="top">
         <section className="mx-auto flex max-w-5xl flex-col-reverse gap-12 px-6 pb-24 pt-16 md:flex-row md:items-end md:justify-between md:pt-28">
-          <div className="reveal">
+          <div className="reveal min-w-0 flex-1">
             <p className="mb-8 text-xs uppercase leading-relaxed tracking-[0.25em] text-muted-foreground">Customer proposition and growth · Financial services</p>
-            <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-8xl">Mona<br />Husemöller</h1>
+            <h1 className="text-6xl leading-[0.95] sm:text-7xl md:text-6xl lg:text-8xl">Mona<br />Husemöller</h1>
             <p className="mt-8 max-w-xl font-serif text-2xl leading-snug md:text-3xl">I lead teams that turn growth goals into customer-led propositions in financial services, and I build my own products <Em>with AI.</Em></p>
             <div className="mt-10"><a href={LINKEDIN} className={primary}>Connect on LinkedIn</a></div>
           </div>
-          <img src={portrait.url} alt="Portrait of Mona Husemöller" fetchPriority="high" className="reveal aspect-[3/4] w-56 shrink-0 rounded-lg object-cover shadow-soft sm:w-64 md:w-80" />
+          <img src={portrait.url} alt="Portrait of Mona Husemöller" fetchPriority="high" className="reveal aspect-[3/4] w-56 shrink-0 rounded-lg object-cover shadow-soft sm:w-64 lg:w-80" />
         </section>
 
         <Section id="bring" kicker="What I bring" title={<>Commercial leadership, <Em>proven at scale</Em></>}>
