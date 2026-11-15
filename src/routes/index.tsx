@@ -193,7 +193,7 @@ function Index() {
           <div className="reveal mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
             <h2 className="text-5xl md:text-7xl">Let's <em className="italic text-secondary">talk.</em></h2>
             <p className="mx-auto mt-6 max-w-xl text-lg opacity-80">Based in London, UK. Reach me on LinkedIn or by email.</p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a><a href="mailto:husemollermona@gmail.com" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>husemollermona@gmail.com</a></div>
+            <div className="mt-10 flex flex-wrap justify-center gap-4"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a><a href="mailto:husemollermona@gmail.com" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>Email me</a></div>
           </div>
         </section>
       </main>
