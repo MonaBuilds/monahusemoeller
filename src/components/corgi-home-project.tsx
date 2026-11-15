@@ -5,6 +5,7 @@ import preview from "@/assets/corgi-home-preview.jpg.asset.json";
 import demo from "@/assets/corgi-home-demo.mp4.asset.json";
 
 const overview = "A community app for Corgi Cafe, London's free 24/7 co-working cafe for tech founders. It shows who's in the cafe right now and suggests one person to meet each day, with a reason why.";
+const summary = "A community app showing who's at Corgi Cafe now, with one suggested intro a day.";
 const tags = ["Product", "Community", "AI-built", "Hackathon"];
 const details = [
   ["The problem", "Corgi Cafe has a large tech community, but it's spread across WhatsApp, Luma, a newsletter and social media. You can see the events but not the people. Regulars don't know who's sitting next to them, and newcomers come to one demo night and never connect."],
@@ -15,23 +16,20 @@ const details = [
 export function CorgiHomeProject() {
   return (
     <Dialog>
-      <article className="reveal relative flex flex-col gap-6 md:col-span-2 md:items-center md:gap-12 md:flex-row-reverse">
+      <article className="reveal flex gap-5 rounded-lg border bg-card p-5">
         <DialogTrigger asChild>
-          <Button variant="ghost" className="group relative h-auto w-full shrink-0 rounded-none bg-transparent px-0 py-4 hover:bg-transparent md:w-1/2" aria-label="Watch Corgi Home demo and details">
-            <img src={preview.url} alt="Corgi Home app showing who is in the cafe now" className="aspect-[1/2] w-48 rounded-lg border object-contain shadow-soft sm:w-52" />
-            <span className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground shadow-soft transition-transform motion-safe:group-hover:-translate-y-1"><Play className="size-4" />Watch demo</span>
-          </Button>
+          <button type="button" className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Watch Corgi Home demo and details">
+            <img src={preview.url} alt="Corgi Home app showing who is in the cafe now" loading="lazy" className="aspect-[1/2] w-20 rounded-md border object-contain shadow-soft sm:w-24" />
+          </button>
         </DialogTrigger>
-        <div className="flex flex-1 flex-col justify-center gap-5 md:py-6">
-          <p className="-mb-3 font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Mobile app · Built with Bilt</p>
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-3xl">Corgi Home</h3>
-            <span className="shrink-0 rounded-full bg-live px-3 py-1 text-xs font-medium text-live-foreground">2nd place · AI After 5 hackathon</span>
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-2xl">Corgi Home</h3>
+            <span className="rounded-full bg-live px-3 py-1 text-xs font-medium text-live-foreground">2nd place · AI After 5 hackathon</span>
           </div>
-          <p className="text-lg leading-relaxed">{overview}</p>
-          <div className="flex flex-wrap gap-2">{tags.map(tag => <span key={tag} className="rounded-full border px-3 py-1 text-xs text-muted-foreground">{tag}</span>)}</div>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <DialogTrigger asChild><Button className="h-auto whitespace-normal py-3"><Play />View details</Button></DialogTrigger>
+          <p className="text-sm leading-relaxed text-muted-foreground">{summary}</p>
+          <div className="mt-auto flex flex-wrap items-center gap-3">
+            <DialogTrigger asChild><Button size="sm"><Play />View details</Button></DialogTrigger>
           </div>
         </div>
       </article>
