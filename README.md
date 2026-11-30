@@ -1,26 +1,22 @@
-# Monahusemoeller
+# Mona Husemöller: personal site
 
-Implement exactly the screenshot and nothing else
+My personal portfolio, built end to end with AI.
 
-This project was built with [Lovable](https://lovable.dev).
+Live site: https://monahusemoeller.lovable.app
 
-**Live app**: https://monahusemoeller.lovable.app
+## What's on it
+- Leadership strengths and commercial results
+- Projects I have built with AI, each with a short overview and a demo: Daymark (a life operating system), So-what, Corgi Home (a hackathon build) and Group Trips
+- Hosting and speaking: events I run and talks I give
+- About and contact
 
-## Build with Lovable
+## How it was built
+Built with Lovable and iterated through prompts, starting from a single instruction to implement a screenshot of the design.
+Stack: TypeScript, TanStack Start, Vite.
+Each section (project overviews, hosting and speaking, leadership results) is its own component, so content like demo videos and links can change without touching the rest of the page.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/83f80d1c-2b01-495e-9261-f1a94d3318b4).
+## What I learned
+- A clear visual reference at the start saved many rounds of prompting.
+- Keeping sections independent made later changes small and safe.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Built by Mona Husemöller
