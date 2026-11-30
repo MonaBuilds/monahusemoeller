@@ -11,6 +11,7 @@ import { useEffect } from "react";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
 const LINKEDIN = "https://www.linkedin.com/in/monahusemoller";
+const GITHUB = "https://github.com/MonaBuilds";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -204,8 +205,8 @@ function Index() {
         <section id="contact" className="scroll-mt-28 bg-foreground text-background">
           <div className="reveal mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
             <h2 className="text-5xl md:text-7xl">Let's <em className="italic text-secondary">talk.</em></h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg opacity-80">Based in London, UK. Reach me on LinkedIn or by email.</p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a><a href="mailto:husemollermona@gmail.com" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>Email me</a></div>
+            <p className="mx-auto mt-6 max-w-xl text-lg opacity-80">Based in London, UK. Reach me on LinkedIn, by email, or explore my code on GitHub.</p>
+            <div className="mt-10 flex flex-wrap justify-center gap-4"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a><a href="mailto:husemollermona@gmail.com" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>Email me</a><a href={GITHUB} target="_blank" rel="noopener noreferrer" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>GitHub</a></div>
           </div>
         </section>
       </main>
