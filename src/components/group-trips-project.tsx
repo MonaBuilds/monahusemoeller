@@ -2,7 +2,7 @@ import { Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import preview from "@/assets/group-trips-preview.jpg.asset.json";
-import demo from "@/assets/group-trips-demo.mp4.asset.json";
+import demo from "@/assets/group-trips-demo-30s.mp4.asset.json";
 
 // Add the published Group Trips link here to show the "Try Group Trips" buttons.
 const APP_URL = "";
