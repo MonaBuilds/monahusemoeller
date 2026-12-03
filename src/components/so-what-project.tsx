@@ -1,10 +1,11 @@
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, Github, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import preview from "@/assets/so-what-preview.jpg.asset.json";
 import demo from "@/assets/so-what-briefing-demo-sharing.mp4.asset.json";
 
 const APP_URL = "https://why-it-matters-briefing.lovable.app";
+const GITHUB_URL = "https://github.com/MonaBuilds/so-what-briefing";
 const overview = "A news briefing that asks about your role first, then tells you why each story matters to you. It writes talking points you can share straight to WhatsApp, Slack, Teams or email.";
 const tags = ["Product design", "AI prompting", "Live data integration"];
 const details = [
@@ -34,6 +35,7 @@ export function SoWhatProject() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
              <DialogTrigger asChild><Button className="h-auto whitespace-normal py-3"><Play />View details</Button></DialogTrigger>
             <Button asChild variant="link" className="px-0"><a href={APP_URL} target="_blank" rel="noopener noreferrer">Try So-what<ArrowUpRight /></a></Button>
+            <Button asChild variant="link" className="px-0"><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="So-what on GitHub"><Github aria-hidden="true" />GitHub<ArrowUpRight aria-hidden="true" /></a></Button>
           </div>
         </div>
       </article>
@@ -49,7 +51,10 @@ export function SoWhatProject() {
           </video>
           <div className="space-y-6 py-1">
             {details.map(([heading, text]) => <div key={heading}><h3 className="mb-2 text-xl">{heading}</h3><p className="text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}
-            <Button asChild className="h-auto whitespace-normal py-3"><a href={APP_URL} target="_blank" rel="noopener noreferrer">Try So-what<ArrowUpRight /></a></Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild className="h-auto whitespace-normal py-3"><a href={APP_URL} target="_blank" rel="noopener noreferrer">Try So-what<ArrowUpRight /></a></Button>
+              <Button asChild variant="link" className="px-0"><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="So-what on GitHub"><Github aria-hidden="true" />GitHub<ArrowUpRight aria-hidden="true" /></a></Button>
+            </div>
           </div>
         </div>
       </DialogContent>

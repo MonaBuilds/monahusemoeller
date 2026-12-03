@@ -8,6 +8,8 @@ import { CareerTimeline } from "@/components/career-timeline";
 import { HostingSpeaking } from "@/components/hosting-speaking";
 import { WhatIBring } from "@/components/what-i-bring";
 import { useEffect } from "react";
+import { Github } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import portrait from "@/assets/mona-portrait.png.asset.json";
 
 const LINKEDIN = "https://www.linkedin.com/in/monahusemoller";
@@ -206,7 +208,7 @@ function Index() {
           <div className="reveal mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
             <h2 className="text-5xl md:text-7xl">Let's <em className="italic text-secondary">talk.</em></h2>
             <p className="mx-auto mt-6 max-w-xl text-lg opacity-80">Based in London, UK. Reach me on LinkedIn, by email, or explore my code on GitHub.</p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a><a href="mailto:husemollermona@gmail.com" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>Email me</a><a href={GITHUB} target="_blank" rel="noopener noreferrer" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>GitHub</a></div>
+            <div className="mt-10 flex flex-wrap justify-center gap-4"><a href={LINKEDIN} className={`${btn} bg-background text-foreground hover:shadow-soft`}>Connect on LinkedIn</a><a href="mailto:husemollermona@gmail.com" className={`${btn} border border-background/40 text-background hover:bg-background/10`}>Email me</a><Button asChild variant="ghost" className={`${btn} h-auto border border-background/40 text-background hover:bg-background/10 hover:text-background`}><a href={GITHUB} target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" />GitHub</a></Button></div>
           </div>
         </section>
       </main>

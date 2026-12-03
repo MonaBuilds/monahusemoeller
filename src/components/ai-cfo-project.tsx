@@ -1,9 +1,10 @@
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, Github, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import shot from "@/assets/ai-cfo-phone.jpg.asset.json";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const URL = "https://claude.ai/artifact/VZ5LLxm6A5xPwVEewaVoaL";
+const GITHUB_URL = "https://github.com/MonaBuilds/personal-cfo";
 const overview = "A personal CFO that brings all my finances into one view: net worth, spending habits and where I could save. It covers cash, investments, pension and property, and flags contracts to renegotiate.";
 const tags = ["Claude Code", "Data pipeline", "Personal finance"];
 const built = ["spending by category, month by month, plus recurring charges", "a wealth view with net worth across cash, savings, investments, pension and property", "a ranked action list showing the yearly saving of each step", "a bill re-shop with current offers and links"];
@@ -33,6 +34,7 @@ export function AiCfoProject() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
              <DialogTrigger asChild><Button className="h-auto whitespace-normal py-3"><Play />View details</Button></DialogTrigger>
             <Button asChild variant="link" className="px-0"><a href={URL} target="_blank" rel="noopener noreferrer">Open AI CFO<ArrowUpRight /></a></Button>
+            <Button asChild variant="link" className="px-0"><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="AI CFO on GitHub"><Github aria-hidden="true" />GitHub<ArrowUpRight aria-hidden="true" /></a></Button>
           </div>
         </div>
       </article>
@@ -48,7 +50,10 @@ export function AiCfoProject() {
             <Block h="What I built"><p>A personal CFO built with Claude Code. It reads my bank statements and investment, pension and mortgage documents, checks every statement against the bank's printed totals, and sorts each transaction. It then builds a phone-first dashboard with:</p><ul className="my-2 list-disc space-y-1 pl-5">{built.map(x => <li key={x}>{x}</li>)}</ul><p>My data never leaves my laptop. The demo uses fictional data.</p></Block>
             <Block h="What I achieved"><ul className="list-disc space-y-1 pl-5">{achieved.map(x => <li key={x}>{x}</li>)}</ul></Block>
             <Block h="What I learned"><p>The rules matter more than the model. I told the AI to calculate every number in code, label estimates, and stop if a statement didn't match the bank's totals. That's what makes the output trustworthy enough to act on.</p></Block>
-            <Button asChild className="h-auto whitespace-normal py-3"><a href={URL} target="_blank" rel="noopener noreferrer">Launch AI CFO<ArrowUpRight /></a></Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild className="h-auto whitespace-normal py-3"><a href={URL} target="_blank" rel="noopener noreferrer">Launch AI CFO<ArrowUpRight /></a></Button>
+              <Button asChild variant="link" className="px-0"><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="AI CFO on GitHub"><Github aria-hidden="true" />GitHub<ArrowUpRight aria-hidden="true" /></a></Button>
+            </div>
           </div>
         </div>
       </DialogContent>

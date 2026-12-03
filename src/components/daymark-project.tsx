@@ -1,10 +1,11 @@
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, Github, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import demo from "@/assets/daymark-demo.mp4.asset.json";
 import preview from "@/assets/daymark-preview.jpg.asset.json";
 
 const DAYMARK_URL = "https://getdaymark.lovable.app";
+const GITHUB_URL = "https://github.com/MonaBuilds/daymark";
 const overview = "A calm life operating system that pulls together my calendar, daily to-dos and actionable emails. It connects to my AI assistant, which can help plan and manage my day with my approval.";
 const summary = "A calm life operating system for my calendar, to-dos and emails, with an AI assistant.";
 const tags = ["Product design", "AI-assisted build", "Agent integration"];
@@ -27,6 +28,7 @@ export function DaymarkProject() {
           <div className="mt-auto flex flex-wrap items-center gap-3">
             <DialogTrigger asChild><Button size="sm"><Play />View details</Button></DialogTrigger>
             <Button asChild variant="link" size="sm" className="px-0"><a href={DAYMARK_URL} target="_blank" rel="noopener noreferrer">Open Daymark<ArrowUpRight /></a></Button>
+            <Button asChild variant="link" size="sm" className="px-0"><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="Daymark on GitHub"><Github aria-hidden="true" />GitHub<ArrowUpRight aria-hidden="true" /></a></Button>
           </div>
         </div>
       </article>
@@ -46,7 +48,10 @@ export function DaymarkProject() {
             <div><h3 className="mb-2 text-xl">The problem</h3><p className="text-sm leading-relaxed text-muted-foreground">My goals lived in one place, my week in another, and my day in my head. Tasks were disconnected from my calendar and inbox, leaving AI assistants without the context to help me plan.</p></div>
             <div><h3 className="mb-2 text-xl">What I built</h3><p className="text-sm leading-relaxed text-muted-foreground">A calm, mobile-first life operating system connecting goals, the week and today. Live Google Calendar and actionable Gmail follow-ups bring the day into one place. A remote MCP server lets Claude, Grok and Instinct connect to the app to help me plan. I decide what the agent can do alone and what needs my approval.</p></div>
             <div><h3 className="mb-2 text-xl">What I learned</h3><p className="text-sm leading-relaxed text-muted-foreground">Simple wins. I cut quarterly targets to keep the flow obvious, and learned where an agent helps and where I need to stay in control.</p></div>
-            <Button asChild className="h-auto whitespace-normal py-3"><a href={DAYMARK_URL} target="_blank" rel="noopener noreferrer">Launch Daymark<ArrowUpRight /></a></Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild className="h-auto whitespace-normal py-3"><a href={DAYMARK_URL} target="_blank" rel="noopener noreferrer">Launch Daymark<ArrowUpRight /></a></Button>
+              <Button asChild variant="link" className="px-0"><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="Daymark on GitHub"><Github aria-hidden="true" />GitHub<ArrowUpRight aria-hidden="true" /></a></Button>
+            </div>
           </div>
         </div>
       </DialogContent>

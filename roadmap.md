@@ -12,3 +12,4 @@
 - [x] Add Corgi Home hackathon card with demo video, matching other build cards.
 - [x] Format/builder kickers on project cards
 - [x] Add leadership strengths and key results, update hero/About/speaking text, reorder projects, and verify desktop, tablet and mobile.
+- [x] Add GitHub links and icons to So-what, AI CFO and Daymark cards/details and Contact; verify desktop and mobile.
